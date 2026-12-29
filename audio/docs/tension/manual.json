@@ -117,7 +117,7 @@
           108,
           32,
           "Drip",
-          "Raise the early, dispersive reflections from 0 to 100%. At zero you still hear the main spring tank. Patch a short envelope here to accent the first bounce."
+          "Raise the early, dispersive reflections from 0 to 100%. At zero you still hear the main spring tank. Patch a short envelope here to accent the first bounce. Right-click the panel and choose Tank quality. Full (default) uses 112 early dispersion stages per spring. Eco uses 56 for a shorter splash and lower CPU load. Switch between hits to avoid a sudden change in the tail. The patch saves this choice."
         ],
         [
           12,

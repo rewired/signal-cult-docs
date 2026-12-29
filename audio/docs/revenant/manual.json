@@ -143,7 +143,7 @@
           64,
           32,
           "CLK",
-          "Supply one pulse per quarter note. Two pulses establish the tempo. Disconnect to resume free timing."
+          "Supply one pulse per quarter note. Two pulses establish the tempo. Without timing CV, the density follows beat boundaries, including triplets and dotted notes. If pulses stop while the cable stays connected, the last tempo continues. Disconnect to resume free timing."
         ],
         [
           12,
@@ -167,7 +167,7 @@
           104,
           34,
           "STRIKE input",
-          "Connecting a trigger cable stops automatic grain starts. Each rising edge plays one grain and its feedback generations."
+          "Connecting a trigger cable stops automatic grain starts. Each rising edge starts a grain and schedules its echoes. Up to 256 echoes can wait outside the active pool. Each echo can shorten to fit the preceding recording. At the queue limit, further echoes are skipped."
         ],
         [
           80,
@@ -183,7 +183,7 @@
           104,
           32,
           "DENS",
-          "Start 0.5–500 grain groups per second. The engine allows 128 simultaneous voices across all generations. Excess starts can be skipped."
+          "Start 0.5–500 grain groups per second. The engine allows 128 simultaneous voices across all generations. At capacity, new starts replace quiet voices, favoring the removal of later generations. Some echoes may drop out."
         ],
         [
           80,
@@ -207,7 +207,7 @@
           104,
           32,
           "PITCH",
-          "Shift the first generation by −36 to +36 semitones."
+          "Shift the first generation by −36 to +36 semitones. Right-click and choose Playback quality. Linear (default) uses the least CPU. Cubic smooths fractional reads. Filtered sinc reduces aliasing when shifting up and costs more CPU. The patch saves this setting. New grains use the selected quality."
         ],
         [
           80,
@@ -271,7 +271,7 @@
           104,
           32,
           "ROUTE",
-          "At 0% feed the windowed source before pitch and pan processing. At 100% feed the processed grains for cumulative transposition."
+          "At 0% feed the windowed source from the same POS and SCAT location in the same direction at original speed, before panning. At 100% feed the processed grains for cumulative transposition."
         ],
         [
           188,
