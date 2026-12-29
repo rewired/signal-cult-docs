@@ -34,6 +34,11 @@
       "offline": "AmpCone.html#amp",
       "versioned": "SignalCultAudio-{version}-AmpCone-Manual.html#amp"
     },
+    "revenant": {
+      "site": "../revenant/#revenant",
+      "offline": "Revenant.html#revenant",
+      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    },
     "tape": {
       "site": "../tape/#tape",
       "offline": "Tape.html#tape",
@@ -436,6 +441,10 @@
     {
       "label": "AMP + CONE",
       "href": "@@LINK:ampcone@@"
+    },
+    {
+      "label": "Revenant",
+      "href": "@@LINK:revenant@@"
     },
     {
       "label": "Tape",

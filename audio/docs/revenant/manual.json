@@ -39,6 +39,11 @@
       "offline": "Strange Pact.html#rift",
       "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#rift"
     },
+    "tape": {
+      "site": "../tape/#tape",
+      "offline": "Tape.html#tape",
+      "versioned": "SignalCultAudio-{version}-Tape-Manual.html#tape"
+    },
     "particles": {
       "site": "../particles/#imprint",
       "offline": "Particles.html#imprint",
@@ -512,6 +517,10 @@
     {
       "label": "Strange Pact",
       "href": "@@LINK:rift@@"
+    },
+    {
+      "label": "Tape",
+      "href": "@@LINK:tape@@"
     },
     {
       "label": "Particles",
