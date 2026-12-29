@@ -524,6 +524,11 @@
     }
   ],
   "crossLinks": {
+    "tension": {
+      "site": "../tension/#tension",
+      "offline": "Tension.html#tension",
+      "versioned": "SignalCultAudio-{version}-Tension-Manual.html#tension"
+    },
     "drift": {
       "site": "../drift/#all",
       "offline": "Drift.html#all",
@@ -554,6 +559,11 @@
       "offline": "Strange Pact.html#rift",
       "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#rift"
     },
+    "revenant": {
+      "site": "../revenant/#revenant",
+      "offline": "Revenant.html#revenant",
+      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    },
     "tape": {
       "site": "../tape/#tape",
       "offline": "Tape.html#tape",
@@ -561,6 +571,10 @@
     }
   },
   "siblingLinks": [
+    {
+      "label": "Tension",
+      "href": "@@LINK:tension@@"
+    },
     {
       "label": "Drift",
       "href": "@@LINK:drift@@"
@@ -584,6 +598,10 @@
     {
       "label": "Strange Pact",
       "href": "@@LINK:rift@@"
+    },
+    {
+      "label": "Revenant",
+      "href": "@@LINK:revenant@@"
     },
     {
       "label": "Tape",

@@ -31,7 +31,7 @@ def with_intro(page):
     return page.replace('@@ENTRY_CSS@@', read(root / 'docs/entry.css')).replace('@@INSTALL@@', read(root / 'docs/install.html') + read(root.parent / 'shared/kit/docs/install.html'))
 
 
-manual_names = {'drift': 'Drift', 'score': 'Score', 'filtercult': 'FilterRite', 'overchoir': 'Overchoir', 'ampcone': 'AmpCone', 'rift': 'Strange Pact', 'tape': 'Tape', 'tension': 'Tension', 'particles': 'Particles'}
+manual_names = {'drift': 'Drift', 'score': 'Score', 'filtercult': 'FilterRite', 'overchoir': 'Overchoir', 'ampcone': 'AmpCone', 'rift': 'Strange Pact', 'tape': 'Tape', 'tension': 'Tension', 'revenant': 'Revenant', 'particles': 'Particles'}
 for key, name in manual_names.items():
     config = root.parent / "particles/docs" if key == "particles" else root / "docs" / key
     cmd = [sys.executable, '-X', 'utf8', str(kit / 'docs/build_manual.py'),
