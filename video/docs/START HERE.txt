@@ -1,0 +1,30 @@
+Extract the ZIP before opening Signal Cult - Visual Manual.html in a browser. Keep the HTML files together.
+
+Open Molten Tide.vcv for Relief and Reaction Diffusion. See Molten Tide.md for dependencies. Select a stereo device in Audio 2, press Shift+1 and click RUN. Press Shift+6 to adjust the lighting.
+
+Open Cellular Current.vcv for Reaction Diffusion and Flow Field. See Cellular Current.md for dependencies. Select a stereo device in Audio 2, press Shift+1 and click RUN. Compare the raw growth on Shift+0 with the tiles on Shift+1.
+
+Open Quarter Turn.vcv for the Tile Sampler and Video Quantizer demo. See Quarter Turn.md for dependencies. Select a stereo device in Audio 2, press Shift+1 and click RUN. Press Shift+7 and change STEPS from 4 to 8.
+
+Video export uses ffmpeg. For clips and animated GIFs, install both ffmpeg and ffprobe. On Windows, add the bin folder to your user Path. On macOS and Linux, use your package manager. Restart Rack after installation. Keep source files unchanged at their original paths for offline rendering.
+Official FFmpeg downloads: https://ffmpeg.org/download.html
+Windows builds linked by FFmpeg: https://www.gyan.dev/ffmpeg/builds/
+
+Use the combined Signal Cult plugin (SignalCult). Keep the previous beta plugins and originals for older projects. This package contains examples for the new plugin only.
+
+Open Scenes/TUTORIAL.md for three silent studies with Drift, Scenes and Blend+.
+
+In Inklen Cable Colour Key, enable loading colors and key mappings. Load "signal cult.vcvm" from the ZIP root for the nine colors below. The older eight-color preset is in the classic folder. This changes the global Rack palette.
+
+Keys 1-4 follow Omri Cohen’s cable color convention. Signal Cult adds keys 5-9 for video.
+1 Red - audio
+2 Yellow - pitch
+3 Green - modulation and other CV
+4 Blue - clocks, gates and triggers
+5 Magenta - video
+6 Charcoal - masks and key
+7 Orange - distance fields
+8 Light gray - color channels and alpha
+9 Turquoise - vector scenes and attributes
+
+Tape Loop.vcv uses the experimental Theia Bridge. Read Theia Bridge in the manual before opening the patch. Save your work first. Updates to Theia or Rack can break the connection or cause a crash. Tested with Theia 2.0.0 and 2.1.0 from the VCV Library. Other versions are untested.

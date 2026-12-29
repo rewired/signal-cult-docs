@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal Cult Audio · Drift, Score, Overchoir and Filter Rite for VCV Rack 2</title>
+<meta name="description" content="Explore Drift, Score, Overchoir and Filter Rite for VCV Rack 2. Interactive panel tours, sound examples, downloadable patches and two listening labs.">
+<link rel="icon" href="assets/signal-cult-favicon-dark.svg">
+<script>
+// Drift originally owned every fragment on the site root.
+function openLegacyChapter(){
+  if(location.hash && location.hash!=='#plate') location.replace((/^#score(?:-|\/|$)/.test(location.hash)?'score/':'drift/')+location.search+location.hash);
+}
+openLegacyChapter();
+addEventListener('hashchange',openLegacyChapter);
+</script>
+<style>
+@@WEB_STYLES@@
+@@TOKENS_CSS@@
+:root{--accent:var(--sc-audio);--muted:#b6b6bf;--line:#343439}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sc-bg);color:var(--sc-ink);font:16px/1.5 var(--sc-font-body)}
+header,main,footer{width:min(92%,1320px);margin:auto}
+header,footer,.links,.row,.brand,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font:24px var(--sc-font-display);gap:12px;letter-spacing:.04em}
+.brand img{height:40px;width:auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--sc-focus);outline-offset:5px}
+a:hover,.links a:hover{color:var(--accent)}
+nav,footer,.links{font-size:14px}
+nav a:last-child{padding:7px 15px;border:1px solid #525259;border-radius:6px}
+main{padding:clamp(28px,4vw,58px) 0}
+.tag,small{font:600 11px/1.5 var(--sc-font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1,h2{font-family:var(--sc-font-display);font-weight:400;line-height:1.05;letter-spacing:-.03em}
+.audio-intro h2{margin:10px 0 18px}
+.audio-intro p{max-width:78ch;margin-bottom:12px}
+h2{font-size:clamp(29px,3vw,40px);margin:0}
+.grid{display:grid;grid-template-columns:5fr 2fr 3fr;gap:clamp(18px,2.4vw,36px)}
+article{display:flex;flex-direction:column;min-width:0}
+#plate a{float:left;margin:0 6px 6px 0}#plate{display:flow-root}
+.panel{display:block;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 6px 20px #0005,0 0 0 1px #49494e;margin-bottom:24px}
+.panel img{display:block;width:100%;height:100%}
+.drift{aspect-ratio:750/380}
+.score{aspect-ratio:300/380}
+.filter{aspect-ratio:450/380}
+article.overchoir{display:grid;grid-template-columns:min(32%,220px) 1fr;gap:24px;align-items:center;margin:38px 0}
+.overchoir .panel{aspect-ratio:600/380;margin:0}
+.panel:hover{box-shadow:0 0 0 2px var(--accent)}
+small{color:var(--muted)}
+p{color:#c8c8cf;margin:12px 0 22px;max-width:62ch}
+article p a{text-decoration:underline;text-underline-offset:3px}
+.links{margin-top:auto;gap:18px}
+.links a:first-child{background:var(--accent);color:#08211c;border-radius:6px;padding:9px 16px;font-weight:600}
+.links a:first-child:hover{background:#84ffe4}
+footer{padding:22px 0 36px;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:1000px){.score{width:min(100%,360px);align-self:center}.grid{grid-template-columns:1fr;gap:46px}.filter{width:min(100%,520px);align-self:center}.panel{margin-bottom:20px}header{gap:12px}.brand{font-size:21px}nav,footer{gap:12px}.row{gap:8px}}
+@@ENTRY_CSS@@
+@@COVER_CSS@@
+.manual-cover{--accent:var(--sc-audio)}
+.cover-copy .tag{font-family:var(--sc-font-mono)}
+.entry-actions button{font:inherit;cursor:pointer}
+.audio-intro{scroll-margin:20px;margin-bottom:32px}
+</style>
+<script>document.fonts.load('32px Ox')</script>
+</head>
+<body>
+@@ICON_SPRITE@@
+<header>
+<div class="brand"><img src="assets/signal-cult-dark.svg" width="26" height="40" alt="">signal cult audio</div>
+<nav><a href="https://docs.signal-cult.works/">@@ICON:arrow_back@@ Signal Cult</a><a href="https://www.youtube.com/@Signal-Cult" target="_blank" rel="noopener noreferrer">YouTube @@ICON:open_in_new@@</a><a href="https://docs.signal-cult.works/video/">Video modules @@ICON:open_in_new@@</a>
+<a href="https://github.com/rewired/signal-cult-rack/tree/main/audio">GitHub @@ICON:open_in_new@@</a>
+<a href="@@DOWNLOAD_URL@@">Signal Cult downloads @@ICON:download@@</a></nav>
+</header>
+<main>
+@@AUDIO_ART@@
+<div class="audio-intro" tabindex="-1">
+<div class="tag">VCV Rack 2 &nbsp; / &nbsp; Audio modules</div>
+<h2>17 audio modules for VCV Rack 2</h2>
+<p>Drift generates note sequences. Score maps written rhythms to incoming chords. Both output pitch and gates for other modules.</p>
+<p><a href="ampcone/#amp">AMP</a> models a mono preamp and power amp. <a href="ampcone/#cone">CONE</a> models a loudspeaker. Place them side by side and the speaker load feeds back into the power amp.</p>
+<p><a href="score/#score-play">Hear four tracks change chord</a>.</p>
+<p id="plate"><a href="assets/Plate4P-dark.svg"><img src="assets/Plate4P-dark.svg" width="21" height="133" alt="Plate 4P dark"></a> <a href="assets/Plate4P-light.svg"><img src="assets/Plate4P-light.svg" width="21" height="133" alt="Plate 4P light"></a> <strong>Plate 4P</strong> labels a row. Double-click to name it. Right-click to change its accent, select modules up to the next divider or jump to another Plate.</p>
+<p><strong>Try the modules in your browser.</strong> No installation needed.</p>
+<div class="begin"><a href="drift/#lab">Make a melody @@ICON:arrow_forward@@</a><a href="score/#score-play">Play a chord @@ICON:arrow_forward@@</a><a href="filtercult/#lab">Compare 81 filters @@ICON:arrow_forward@@</a></div>
+</div>
+@@INSTALL@@
+<div class="grid">
+<article>
+<a class="panel drift" href="drift/#all"><img src="assets/all-dark.svg" alt="Explore the Drift sequencer panel"></a>
+<div class="row"><h2>Drift</h2><small>Sequencer · 68 HP</small></div>
+<p>Drift is an eight-track generative sequencer. Lock individual steps and regenerate the rest of the pattern. <a href="drift/#drift-in">Drift In Poly</a> and <a href="drift/#drift-out">Drift Out Poly</a> each add eight assignable buses, with one channel per track.</p>
+<div class="links"><a href="drift/#start">Open manual @@ICON:arrow_forward@@</a><a href="drift/#lab">Melody Lab</a><a href="drift/#patch">First patch</a></div>
+</article>
+<article>
+<a class="panel score" href="score/#score"><img src="assets/Score-dark.webp" alt="Explore the Score panel"></a>
+<div class="row"><h2>Score</h2><small>40 HP</small></div>
+<p>Score is a polyphonic sequencer. Change the input chord and the pitches follow while the rhythms written in <a href="score/#score-studio">Studio</a> stay intact. <a href="score/#score-in">Score In</a> and <a href="score/#score-out">Score Out</a> add note and CV ports.</p>
+<div class="links"><a href="score/#score">Open manual @@ICON:arrow_forward@@</a><a href="score/#score-language">OMN</a></div>
+</article>
+<article>
+<a class="panel filter" href="filtercult/#tour"><img src="assets/filter-dark.png" alt="Explore the Filter Rite stereo filter panel"></a>
+<div class="row"><h2>Filter Rite</h2><small>Stereo filter · 30 HP</small></div>
+<p>Filter Rite is a polyphonic stereo filter with 81 models. Preview each model on the incoming audio, then arrange models in a sequence. <a href="filtercult/#control">Filter Rite CV</a> lets an external clock advance the sequence.</p>
+<div class="links"><a href="filtercult/#intro">Open manual @@ICON:arrow_forward@@</a><a href="filtercult/#lab">Listening Lab</a><a href="filtercult/#start">First patch</a></div>
+</article>
+</div>
+<article class="overchoir">
+<a class="panel" href="overchoir/#overchoir"><img src="assets/Overchoir-dark.webp" alt="Overchoir stereo oscillator panel"></a>
+<div><div class="row"><h2>Overchoir</h2><small>Stereo oscillator · 40 HP</small></div>
+<p>Overchoir is a 16-voice stereo oscillator. Capture two spectra from the oscillator or the last four seconds of input audio, then morph between them independently for each voice.</p>
+<div class="links"><a href="overchoir/#overchoir">Open manual @@ICON:arrow_forward@@</a></div></div>
+</article>
+
+<p><a href="tape/#tape">Tape · 36 HP</a> is a stereo looper with overdub and reverse playback. Each of its three echo heads can follow a different clock division.</p>
+<p><a href="rift/#rift">Strange Pact · 48 HP</a> is a stereo synthesizer with two coupled chaotic oscillators. Their paths share an XY memory, so each oscillator can react to where the other has been.</p>
+<p><a href="particles/#imprint">Imprint</a> scans an image for pitch, velocity and triggers. <a href="particles/#dust">Dust</a> generates short stereo sounds. <a href="particles/#decay">Decay</a> freezes and replays audio through multiple heads. <a href="particles/#corrupt">Corrupt</a> synchronizes audio glitches with video dropouts.</p>
+</main>
+<footer><span>Signal Cult Audio · Windows, Linux and macOS · Open beta</span><a data-license target="_blank" rel="noopener" href="assets/NOTICES.txt">Credits and licenses</a><a data-license target="_blank" rel="noopener" href="assets/Material-Symbols.txt">Icon license</a>
+@@WEBSITE_LINKS@@
+</footer>
+@@LICENSE_READER@@
+</body>
+</html>

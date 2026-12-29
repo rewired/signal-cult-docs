@@ -1,0 +1,6 @@
+/* Docs landing page overrides. Shared styles live in kit/website/base.css. */
+footer .brand-links{order:4;flex-basis:100%;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+footer .brand-links a:first-child{margin-right:auto;color:var(--white);font-weight:600}
+@media(max-width:760px){
+ footer .brand-links{margin-top:0;padding-top:12px;flex-direction:column;align-items:flex-start;gap:0}
+}

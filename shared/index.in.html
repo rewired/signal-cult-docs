@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+@@METADATA@@
+<link rel="icon" href="assets/signal-cult-favicon-dark.svg">
+@@FONT_HEAD@@
+<link rel="stylesheet" href="site.css?v=20">
+<script defer src="site.js?v=6"></script>
+<script defer src="assets/motion.js"></script>
+<script type="module" src="assets/tour.js?v=33"></script>
+</head>
+@@HEADER@@
+<main id="main" tabindex="-1">
+<section class="invocation" aria-labelledby="headline">
+  <div class="sc-scene" aria-hidden="true"><img src="assets/grey-plate.webp" srcset="assets/grey-plate-512.webp 512w, assets/grey-plate-768.webp 768w, assets/grey-plate-1024.webp 1024w, assets/grey-plate-1600.webp 1600w, assets/grey-plate.webp 3200w" width="3200" height="1800" decoding="async" alt="" sizes="(max-width:760px) max(498px,124vw), (max-width:1000px) 943px, (max-width:1650px) max(1032px,89vw), 1480px" fetchpriority="high" style="background:center/cover url(data:image/jpeg;base64,@@HERO_PREVIEW@@)"><canvas></canvas></div>
+  <div class="wrap">
+    <div class="copy">
+      <div class="label"><i></i> Modular audio + video <span>/</span> <a href="@@VCV_RACK_URL@@">VCV Rack 2</a></div>
+      <h1 id="headline">OBEY THE<br><span class="erode">SIGNAL</span></h1>
+      <p>Patch a kick into a camera. Turn a chord into color. Make the music and the picture in one <span style="white-space:nowrap">VCV Rack 2</span> patch.</p>
+      <div class="facts">@@MODULE_COUNT@@ modules · Free &amp; open source · GPL-3.0+</div>
+      <div class="actions"><a class="primary" href="#tour">Explore modules @@ICON:arrow_downward@@</a><a class="outline" href="#combined" aria-haspopup="dialog">Download @@ICON:arrow_downward@@</a></div>
+    </div>
+    @@READOUT@@
+  </div>
+</section>
+
+<div id="plugins"></div>@@TOUR@@
+<section class="wrap" aria-label="Optional plugin">
+  <article class="optional" id="patchport">
+    <div>
+      <span class="label">@@PATCHPORT_STATUS@@</span>
+      <h2>@@PATCHPORT_NAME@@</h2>
+      <p>Play VST3 instruments and effects from Rack. Start with <a href="@@PATCHPORT_SITE@@#drums">three drum lanes</a> or explore <a href="@@PATCHPORT_SITE@@#mapping">CV modulation</a>. Patchport is a separate download.</p>
+    </div>
+    <div class="actions"><a href="@@PATCHPORT_SITE@@">Visual manual @@ICON:arrow_forward@@</a><a target="_blank" rel="noopener noreferrer" href="@@PATCHPORT_RELEASES@@">GitHub release @@ICON:open_in_new@@</a></div>
+  </article>
+</section>
+<section class="wrap block" id="patches">
+  <div class="heading"><h2>Performances</h2></div>
+  <p>Each video was made in a single Rack patch. A patch saves the modules, settings and cable connections that create both the music and the images. Open a tutorial to download the patch and follow it scene by scene.</p>
+<div class="stage"><div class="show">
+    <img id="still" width="1080" height="1080" data-src="assets/silence.webp" data-srcset="assets/silence-360.webp 360w, assets/silence-720.webp 720w, assets/silence.webp 1080w" sizes="auto, (max-width:1000px) 73vw, 34vw" decoding="async" alt="A glowing fractal cube rendered inside VCV Rack" loading="lazy">
+    <noscript><style>#still[data-src]{display:none}</style><img class="still" width="1080" height="1080" src="assets/silence.webp" srcset="assets/silence-360.webp 360w, assets/silence-720.webp 720w, assets/silence.webp 1080w" sizes="auto, (max-width:1000px) 73vw, 34vw" decoding="async" alt="A glowing fractal cube rendered inside VCV Rack" loading="lazy"></noscript>
+    <div class="player">
+      <button class="play" aria-describedby="counter" aria-label="Preview The Architecture of Silence">@@ICON:play_arrow@@</button>
+      <div aria-live="polite"><div class="label" id="counter">01 / 03 · 18s preview · Flashing images</div><strong id="track">The Architecture of Silence</strong></div>
+      <button class="prev" aria-label="Previous patch">@@ICON:chevron_left@@</button><button class="next" aria-label="Next patch">@@ICON:chevron_right@@</button>
+    </div>
+    <div class="watch"><a id="full" target="_blank" rel="noopener noreferrer">Watch full video on YouTube @@ICON:open_in_new@@</a></div>
+  </div>
+<div class="cuts"><div class="patch">
+    <img data-src="assets/video.jpg" data-srcset="assets/video-128.webp 128w, assets/video-256.webp 256w, assets/video.jpg 640w" sizes="auto, (max-width:760px) 21vw, 110px" width="640" height="360" decoding="async" alt="" loading="lazy">
+    <div><h3>The Architecture of Silence</h3><p>The kick moves the camera through a fractal.</p></div>
+    <a class="tutorial" href="@@VIDEO_SITE@@#labyrinth" aria-label="Tutorial for The Architecture of Silence">Tutorial @@ICON:arrow_forward@@</a>
+    <a class="youtube" href="https://www.youtube.com/watch?v=JnArLdIyt3c" target="_blank" rel="noopener noreferrer" aria-label="Watch The Architecture of Silence on YouTube">YouTube @@ICON:open_in_new@@</a>
+  </div>
+  <div class="patch">
+    <img data-src="assets/vespers.webp" width="360" height="360" alt="" loading="lazy">
+    <div><h3>Blacker Vespers</h3><p>The snare twists the center of a flower.</p></div>
+    <a class="tutorial" href="@@VIDEO_SITE@@#blacker" aria-label="Tutorial for Blacker Vespers">Tutorial @@ICON:arrow_forward@@</a>
+    <a class="youtube" href="https://www.youtube.com/watch?v=p4tpD6cu3o8" target="_blank" rel="noopener noreferrer" aria-label="Watch Blacker Vespers on YouTube">YouTube @@ICON:open_in_new@@</a>
+  </div>
+  <div class="patch">
+    <img data-src="assets/druckkammer.webp" width="360" height="360" alt="" loading="lazy">
+    <div><h3>Druckkammer</h3><p>The hi-hat changes the size of the white spots on the mushroom cap.</p></div>
+    <a class="tutorial" href="@@VIDEO_SITE@@#druckkammer" aria-label="Tutorial for Druckkammer">Tutorial @@ICON:arrow_forward@@</a>
+    <a class="youtube" href="https://www.youtube.com/watch?v=Yor1v_KSNAs" target="_blank" rel="noopener noreferrer" aria-label="Watch Druckkammer on YouTube">YouTube @@ICON:open_in_new@@</a>
+  </div>
+</div></div></section>
+<section class="sc-outro">
+ <img data-src="assets/grey-plate.webp" data-srcset="assets/grey-plate-512.webp 512w, assets/grey-plate-768.webp 768w, assets/grey-plate-1024.webp 1024w, assets/grey-plate-1600.webp 1600w, assets/grey-plate.webp 3200w" width="3200" height="1800" loading="lazy" decoding="async" alt="" sizes="max(768px,100vw)">
+ <span class="label">+ &nbsp; Signal Cult &nbsp; +</span>
+ <h2 class="erode">JOIN THE CULT</h2>
+ <div class="actions"><a target="_blank" rel="noopener noreferrer" href="@@YOUTUBE_URL@@">YouTube @@ICON:open_in_new@@</a><a href="#combined" aria-haspopup="dialog">Download Signal Cult @@ICON:arrow_downward@@</a></div>
+</section>
+
+
+</main>
+@@FOOTER@@
+<dialog aria-labelledby="film">
+  <div class="bar"><h3 id="film"></h3><button aria-label="Close preview">@@ICON:close@@</button></div>
+  <video controls playsinline preload="none" aria-label="Instrumental patch performance"></video>
+  <div class="bar"><a id="watch" target="_blank" rel="noopener noreferrer">Full video on YouTube @@ICON:open_in_new@@</a><a id="lesson">Open tutorial @@ICON:arrow_forward@@</a></div>
+</dialog>
+@@DOWNLOADS@@
+@@LICENSE_READER@@
+</body>
+</html>

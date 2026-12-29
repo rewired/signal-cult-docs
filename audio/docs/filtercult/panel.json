@@ -1,0 +1,179 @@
+{
+  "plugin": "SignalCult",
+  "model": "FilterRite",
+  "width": 450.0,
+  "height": 380.0,
+  "ports": [
+    {
+      "type": "input",
+      "id": 10,
+      "name": "NOTE",
+      "x": 26,
+      "y": 296,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 9,
+      "name": "GATE",
+      "x": 68,
+      "y": 296,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 1,
+      "name": "CUT",
+      "x": 114,
+      "y": 296,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 2,
+      "name": "RES",
+      "x": 156,
+      "y": 296,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 7,
+      "name": "IN L",
+      "x": 26,
+      "y": 338,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 8,
+      "name": "IN R",
+      "x": 68,
+      "y": 338,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 3,
+      "name": "DRV",
+      "x": 114,
+      "y": 338,
+      "width": 23.7
+    },
+    {
+      "type": "input",
+      "id": 6,
+      "name": "MIX",
+      "x": 156,
+      "y": 338,
+      "width": 23.7
+    },
+    {
+      "type": "output",
+      "id": 0,
+      "name": "OUT L",
+      "x": 380,
+      "y": 338,
+      "width": 23.7
+    },
+    {
+      "type": "output",
+      "id": 1,
+      "name": "OUT R",
+      "x": 422,
+      "y": 338,
+      "width": 23.7
+    }
+  ],
+  "knobs": [
+    {
+      "id": 1,
+      "name": "Cutoff",
+      "x": 91,
+      "y": 101,
+      "size": 78,
+      "radius": 31,
+      "track": 36.0,
+      "min": 0,
+      "max": 1,
+      "default": 0.6
+    },
+    {
+      "id": 2,
+      "name": "Resonance",
+      "x": 91,
+      "y": 178,
+      "size": 54,
+      "radius": 20,
+      "track": 24.0,
+      "min": 0,
+      "max": 1,
+      "default": 0.22
+    },
+    {
+      "id": 3,
+      "name": "Drive",
+      "x": 48,
+      "y": 241,
+      "size": 42,
+      "radius": 14,
+      "track": 18.0,
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    {
+      "id": 6,
+      "name": "Mix",
+      "x": 134,
+      "y": 241,
+      "size": 42,
+      "radius": 14,
+      "track": 18.0,
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  ],
+  "screws": [
+    [
+      7.5,
+      7.5
+    ],
+    [
+      442.5,
+      7.5
+    ],
+    [
+      7.5,
+      372.5
+    ],
+    [
+      442.5,
+      372.5
+    ]
+  ],
+  "screen": [
+    182,
+    47,
+    262,
+    257
+  ],
+  "actions": [
+    {
+      "x": 218,
+      "y": 331,
+      "name": "search"
+    },
+    {
+      "x": 266,
+      "y": 331,
+      "name": "tune"
+    },
+    {
+      "x": 314,
+      "y": 331,
+      "name": "library_books"
+    }
+  ]
+}
