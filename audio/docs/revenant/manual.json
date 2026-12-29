@@ -358,43 +358,43 @@
         ],
         [
           188,
-          310,
+          308,
           212,
-          24,
-          "SIZE and DENS timing",
-          "Choose FREE or note lengths independently. T means triplet and a dot means dotted. Clocked timing replaces the free base value. Signed CV scales the result by up to two octaves."
+          36,
+          "GRAIN LENGTH and GRAIN RATE",
+          "Choose how long each grain lasts and how often a new one starts. SIZE KNOB sets length in milliseconds. DENS KNOB sets the rate in grains per second. To sync either control, choose a note value and send quarter notes to CLK. NO CLK means the knob still applies until the second pulse. CLOCK 1/16 starts four grains per beat when selected for rate. T means triplet and a dot means dotted. Signed CV scales clocked timing by up to two octaves. STRIKE IN means an external trigger controls starts. Unplug it to resume automatic timing."
         ],
         [
           406,
           49,
           144,
-          194,
+          241,
           "Display",
-          "BUFFER shows the left input history and the newest grain cursor. FROZEN indicates held memory. WINDOW plots the envelope for new grains. GEN shows the peak levels of the eight layers from left to right."
+          "BUFFER shows the left input history and the newest grain cursor. FROZEN indicates held memory. WINDOW plots the envelope for new grains. GENERATIONS shows the peak levels of the eight layers from left to right."
         ],
         [
-          406,
-          246,
-          144,
-          24,
+          414.25,
+          300,
+          31.5,
+          28,
           "FREEZE",
-          "Latch the current buffer. Grains keep playing while live recording continues separately."
+          "Press the pause pad to hold the current buffer. It lights while frozen. Press again to resume live input unless FRZ is high."
         ],
         [
-          406,
-          278,
-          144,
-          24,
+          462.25,
+          300,
+          31.5,
+          28,
           "CAPTURE",
-          "Replace frozen audio with the latest two seconds of input."
+          "Press the record dot to capture the latest two seconds and freeze them. Press again to replace that snapshot."
         ],
         [
-          406,
-          310,
-          144,
-          24,
+          510.25,
+          300,
+          31.5,
+          28,
           "STRIKE",
-          "Play one grain group immediately, even when automatic playback is disabled."
+          "Press the play triangle to start one grain group immediately, even when automatic playback is disabled."
         ],
         [
           556,
