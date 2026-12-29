@@ -523,7 +523,18 @@
       "tryIt": "Set Chance and Mix to 100% in Dropout mode. Patch a clock to CLK and watch EVENT go high with each gap."
     }
   ],
+  "headerLinks": [
+    {
+      "label": "All audio modules ↗",
+      "href": "@@LINK:home@@"
+    }
+  ],
   "crossLinks": {
+    "home": {
+      "site": "../",
+      "offline": "https://docs.signal-cult.works/audio/",
+      "versioned": "https://docs.signal-cult.works/audio/"
+    },
     "drift": {
       "site": "../drift/#all",
       "offline": "Drift.html#all",
