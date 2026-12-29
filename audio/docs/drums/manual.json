@@ -1,0 +1,458 @@
+{
+  "showCover": false,
+  "outsideMarkers": true,
+  "product": "audio",
+  "brandSubtitle": "Signal Cult Audio",
+  "crossLinks": {
+    "tension": {
+      "site": "../tension/#tension",
+      "offline": "Tension.html#tension",
+      "versioned": "SignalCultAudio-{version}-Tension-Manual.html#tension"
+    },
+    "filtercult": {
+      "site": "../filtercult/#tour",
+      "offline": "FilterRite.html#tour",
+      "versioned": "SignalCultAudio-{version}-FilterRite-Manual.html#tour"
+    },
+    "home": {
+      "site": "../",
+      "offline": "https://docs.signal-cult.works/audio/",
+      "versioned": "https://docs.signal-cult.works/audio/"
+    },
+    "drift": {
+      "site": "../drift/#all",
+      "offline": "Drift.html#all",
+      "versioned": "SignalCultAudio-{version}-Drift-Manual.html#all"
+    },
+    "score": {
+      "site": "../score/#score",
+      "offline": "Score.html#score",
+      "versioned": "SignalCultAudio-{version}-Score-Manual.html#score"
+    },
+    "overchoir": {
+      "site": "../overchoir/#overchoir",
+      "offline": "Overchoir.html#overchoir",
+      "versioned": "SignalCultAudio-{version}-Overchoir-Manual.html#overchoir"
+    },
+    "rift": {
+      "site": "../rift/#rift",
+      "offline": "Strange Pact.html#rift",
+      "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#rift"
+    },
+    "revenant": {
+      "site": "../revenant/#revenant",
+      "offline": "Revenant.html#revenant",
+      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    },
+    "tape": {
+      "site": "../tape/#tape",
+      "offline": "Tape.html#tape",
+      "versioned": "SignalCultAudio-{version}-Tape-Manual.html#tape"
+    },
+    "particles": {
+      "site": "../particles/#imprint",
+      "offline": "Particles.html#imprint",
+      "versioned": "SignalCultAudio-{version}-Particles-Manual.html#imprint"
+    }
+  },
+  "headerLinks": [
+    {
+      "label": "All audio modules ↗",
+      "href": "@@LINK:home@@"
+    },
+    {
+      "label": "Drift",
+      "href": "@@LINK:drift@@"
+    },
+    {
+      "label": "Filter Rite",
+      "href": "@@LINK:filtercult@@"
+    },
+    {
+      "label": "Score",
+      "href": "@@LINK:score@@"
+    }
+  ],
+  "notices": [
+    "NOTICES.md",
+    "LICENSE",
+    "Oxanium-OFL.txt",
+    "Signal-Cult.txt",
+    "licenses/GCC-Runtime-Exception.txt",
+    "licenses/hash-prospector.txt",
+    "licenses/OxoSynth2.txt"
+  ],
+  "projectRoot": "../..",
+  "productLabel": "Drums",
+  "brandTitle": "DRUMS",
+  "title": "Drums · Signal Cult Audio",
+  "titleSuffix": "Drums · Signal Cult Audio",
+  "pages": [
+    {
+      "id": "kick",
+      "name": "Kick",
+      "group": "Drums",
+      "title": "Shape the first few milliseconds",
+      "lead": "Switch between a short 606 thump, a longer 808 ring and a 909 pitch drop. These are original synthesis models inspired by three drum machines. No samples or ROMs are required. Connect OUT to a mixer at low level. Each strike reads all six knobs and their CV inputs once. Drag the center vertically for the base value and the ring for Influence (−100% to +100%). At full Influence, ±10 V adds or subtracts a full control range, limited at the endpoints. Negative Influence reverses the response. Right-click to move the CV inputs.",
+      "image": "Kick",
+      "w": 180,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          48,
+          78,
+          45,
+          "TRIG",
+          "A rising edge at 1 V fires a strike. Return to 0.1 V or below to rearm. A new strike replaces the previous tail."
+        ],
+        [
+          90,
+          48,
+          78,
+          45,
+          "VEL",
+          "0–10 V sets the strike amplitude from silent to full. An empty jack gives full velocity."
+        ],
+        [
+          12,
+          96,
+          156,
+          35,
+          "MODEL",
+          "Choose 606, 808 or 909. Center the knob and set Influence to +100%. Apply −5 V, 0 V or +5 V before a trigger to select each model in turn."
+        ],
+        [
+          12,
+          131,
+          156,
+          35,
+          "TUNE",
+          "Transpose the oscillators by up to one octave in either direction. Center gives the model pitch."
+        ],
+        [
+          12,
+          166,
+          156,
+          35,
+          "DECAY",
+          "Scale the model decay from one quarter to four times its original length. Center gives the original length."
+        ],
+        [
+          12,
+          201,
+          156,
+          35,
+          "TONE",
+          "Adds a higher harmonic to the attack."
+        ],
+        [
+          12,
+          236,
+          156,
+          35,
+          "SNAP",
+          "Increases the pitch sweep and the initial burst of noise."
+        ],
+        [
+          12,
+          271,
+          156,
+          35,
+          "LEVEL",
+          "Scale the hit amplitude from 0 to 100%. The default is 80%."
+        ],
+        [
+          12,
+          310,
+          91,
+          36,
+          "606 · 808 · 909",
+          "The lit dot identifies the last triggered model. The initial setting is 808."
+        ],
+        [
+          106,
+          310,
+          62,
+          36,
+          "OUT",
+          "Mono audio, nominally 5 V peak with peaks up to ±10 V."
+        ]
+      ],
+      "markerEdges": [
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right"
+      ],
+      "tryIt": "Send one trigger per second. Center TUNE and DECAY. Move MODEL from 606 to 808 and listen for the longer tail. Select 909 and raise SNAP to hear the pitch fall."
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "group": "Drums",
+      "title": "Balance the shell and wires",
+      "lead": "Mix two pitched resonances with a burst of filtered noise. These are original synthesis models inspired by three drum machines. No samples or ROMs are required. Connect OUT to a mixer at low level. Each strike reads all six knobs and their CV inputs once. Drag the center vertically for the base value and the ring for Influence (−100% to +100%). At full Influence, ±10 V adds or subtracts a full control range, limited at the endpoints. Negative Influence reverses the response. Right-click to move the CV inputs.",
+      "image": "Snare",
+      "w": 180,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          48,
+          78,
+          45,
+          "TRIG",
+          "A rising edge at 1 V fires a strike. Return to 0.1 V or below to rearm. A new strike replaces the previous tail."
+        ],
+        [
+          90,
+          48,
+          78,
+          45,
+          "VEL",
+          "0–10 V sets the strike amplitude from silent to full. An empty jack gives full velocity."
+        ],
+        [
+          12,
+          96,
+          156,
+          35,
+          "MODEL",
+          "Choose 606, 808 or 909. Center the knob and set Influence to +100%. Apply −5 V, 0 V or +5 V before a trigger to select each model in turn."
+        ],
+        [
+          12,
+          131,
+          156,
+          35,
+          "TUNE",
+          "Transpose the oscillators by up to one octave in either direction. Center gives the model pitch."
+        ],
+        [
+          12,
+          166,
+          156,
+          35,
+          "DECAY",
+          "Scale the model decay from one quarter to four times its original length. Center gives the original length."
+        ],
+        [
+          12,
+          201,
+          156,
+          35,
+          "TONE",
+          "Moves the balance toward the upper resonance and brightens the noise."
+        ],
+        [
+          12,
+          236,
+          156,
+          35,
+          "SNAP",
+          "Raises the noise level and deepens the initial pitch sweep."
+        ],
+        [
+          12,
+          271,
+          156,
+          35,
+          "LEVEL",
+          "Scale the hit amplitude from 0 to 100%. The default is 80%."
+        ],
+        [
+          12,
+          310,
+          91,
+          36,
+          "606 · 808 · 909",
+          "The lit dot identifies the last triggered model. The initial setting is 808."
+        ],
+        [
+          106,
+          310,
+          62,
+          36,
+          "OUT",
+          "Mono audio, nominally 5 V peak with peaks up to ±10 V."
+        ]
+      ],
+      "markerEdges": [
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right"
+      ],
+      "tryIt": "Trigger every other beat. Turn SNAP down to isolate the shell, then raise SNAP until the wires dominate. Compare the softer 808 with the brighter 909."
+    },
+    {
+      "id": "hats",
+      "name": "Hats",
+      "group": "Drums",
+      "title": "Close an open hat on the next beat",
+      "lead": "Alternate open and closed strikes on one metallic voice. These are original synthesis models inspired by three drum machines. No samples or ROMs are required. Connect OUT to a mixer at low level. Each strike reads all six knobs and their CV inputs once. Drag the center vertically for the base value and the ring for Influence (−100% to +100%). At full Influence, ±10 V adds or subtracts a full control range, limited at the endpoints. Negative Influence reverses the response. Right-click to move the CV inputs.",
+      "image": "Hats",
+      "w": 180,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          48,
+          52,
+          45,
+          "CLOSE",
+          "A rising edge at 1 V fires a strike. Return to 0.1 V or below to rearm. CLOSE cuts off OPEN and wins simultaneous triggers."
+        ],
+        [
+          64,
+          48,
+          52,
+          45,
+          "VEL",
+          "0–10 V sets the strike amplitude from silent to full. An empty jack gives full velocity."
+        ],
+        [
+          116,
+          48,
+          52,
+          45,
+          "OPEN",
+          "Same trigger thresholds as CLOSE. The open decay lasts six times as long."
+        ],
+        [
+          12,
+          96,
+          156,
+          35,
+          "MODEL",
+          "Choose 606, 808 or 909. Center the knob and set Influence to +100%. Apply −5 V, 0 V or +5 V before a trigger to select each model in turn."
+        ],
+        [
+          12,
+          131,
+          156,
+          35,
+          "TUNE",
+          "Transpose the oscillators by up to six semitones in either direction. Center gives the model pitch."
+        ],
+        [
+          12,
+          166,
+          156,
+          35,
+          "DECAY",
+          "Scale the model decay from one quarter to four times its original length. Center gives the original length."
+        ],
+        [
+          12,
+          201,
+          156,
+          35,
+          "TONE",
+          "Raises the filter frequencies to thin the metallic sound."
+        ],
+        [
+          12,
+          236,
+          156,
+          35,
+          "SNAP",
+          "Blends in more noise. The 909 model uses the most noise and quantizes the source."
+        ],
+        [
+          12,
+          271,
+          156,
+          35,
+          "LEVEL",
+          "Scale the hit amplitude from 0 to 100%. The default is 80%."
+        ],
+        [
+          12,
+          310,
+          91,
+          36,
+          "606 · 808 · 909",
+          "The lit dot identifies the last triggered model. The initial setting is 808."
+        ],
+        [
+          106,
+          310,
+          62,
+          36,
+          "OUT",
+          "Mono audio, nominally 5 V peak with peaks up to ±10 V."
+        ]
+      ],
+      "markerEdges": [
+        "left",
+        "top",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right",
+        "left",
+        "right"
+      ],
+      "tryIt": "Send OPEN a pulse every second. Trigger CLOSE 150 ms later. With DECAY at noon the longer sound cuts short. Remove CLOSE to hear the full tail."
+    }
+  ],
+  "assets": {
+    "Kick-light": "media/Kick-light.webp",
+    "Kick-dark": "media/Kick-dark.webp",
+    "Snare-light": "media/Snare-light.webp",
+    "Snare-dark": "media/Snare-dark.webp",
+    "Hats-light": "media/Hats-light.webp",
+    "Hats-dark": "media/Hats-dark.webp"
+  },
+  "cvInputBanks": {
+    "kick": 1,
+    "snare": 1,
+    "hats": 1
+  },
+  "siblingLinks": [
+    {
+      "label": "Tension",
+      "href": "@@LINK:tension@@"
+    },
+    {
+      "label": "Overchoir",
+      "href": "@@LINK:overchoir@@"
+    },
+    {
+      "label": "Strange Pact",
+      "href": "@@LINK:rift@@"
+    },
+    {
+      "label": "Revenant",
+      "href": "@@LINK:revenant@@"
+    },
+    {
+      "label": "Tape",
+      "href": "@@LINK:tape@@"
+    },
+    {
+      "label": "Particles",
+      "href": "@@LINK:particles@@"
+    }
+  ]
+}

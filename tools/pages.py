@@ -99,6 +99,7 @@ MANUALS = {
     'audio/score': 'Score.html',
     'audio/filtercult': 'FilterRite.html',
     'audio/overchoir': 'Overchoir.html',
+    'audio/drums': 'Drums.html',
     'audio/ampcone': 'AmpCone.html',
     'audio/rift': 'Strange Pact.html',
     'audio/tape': 'Tape.html',
