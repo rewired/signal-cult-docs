@@ -532,8 +532,8 @@
   "crossLinks": {
     "nixie": {
       "site": "../nixie/#nixie",
-      "offline": "Nixie.html#nixie",
-      "versioned": "SignalCultAudio-{version}-Nixie-Manual.html#nixie"
+      "offline": "Cold Cathode.html#nixie",
+      "versioned": "SignalCultAudio-{version}-ColdCathode-Manual.html#nixie"
     },
     "home": {
       "site": "../",
@@ -588,7 +588,7 @@
   },
   "siblingLinks": [
     {
-      "label": "Nixie",
+      "label": "Cold Cathode",
       "href": "@@LINK:nixie@@"
     },
     {

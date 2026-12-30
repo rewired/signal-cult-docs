@@ -88,10 +88,10 @@
     "licenses/OxoSynth2.txt"
   ],
   "projectRoot": "../..",
-  "productLabel": "Nixie",
-  "brandTitle": "nixie",
-  "title": "Nixie · Signal Cult Audio",
-  "titleSuffix": "Nixie · Signal Cult Audio",
+  "productLabel": "Cold Cathode",
+  "brandTitle": "cold cathode",
+  "title": "Cold Cathode · Signal Cult Audio",
+  "titleSuffix": "Cold Cathode · Signal Cult Audio",
   "assets": {
     "Nixie-dark": "media/Nixie-dark.webp",
     "Nixie-light": "media/Nixie-light.webp",
@@ -101,9 +101,9 @@
   "pages": [
     {
       "id": "nixie",
-      "name": "Nixie",
+      "name": "Cold Cathode",
       "group": "Distortion",
-      "title": "Nixie — Hear the discharge",
+      "title": "Cold Cathode — Hear the discharge",
       "lead": "Feed a sine into AUDIO IN and listen to OUT. A digit glows when its wire starts conducting. As the input falls, the discharge can continue below the voltage that first lit it. This difference between ignition and extinction bends the waveform and gives each attack a history.",
       "image": "Nixie",
       "w": 510,
@@ -299,10 +299,10 @@
     },
     {
       "id": "overdrive",
-      "name": "Nixie Overdrive",
+      "name": "Cathode Overdrive",
       "group": "Expanders",
-      "title": "Nixie Overdrive — Play the wires",
-      "lead": "Place this 10 HP expander directly to the left of Nixie in the same row. The turquoise marks meet at the lower seam when the pair is connected. Keep the audio cables on Nixie. This panel takes eleven gates.",
+      "title": "Cathode Overdrive — Play the wires",
+      "lead": "Place this 10 HP expander directly to the left of Cold Cathode in the same row. The turquoise marks meet at the lower seam when the pair is connected. Keep the audio cables on Cold Cathode. This panel takes eleven gates.",
       "image": "NixieOverdrive",
       "w": 150,
       "h": 380,
@@ -354,7 +354,7 @@
           61,
           42,
           "Gate 5",
-          "Hold the gate high to request digit 5. The small lamp shows the gate state, even if the wire does not ignite. The Digit 5 setting on Nixie changes both the wire shape and its electrical response at nonzero CHAR."
+          "Hold the gate high to request digit 5. The small lamp shows the gate state, even if the wire does not ignite. The Digit 5 setting on Cold Cathode changes both the wire shape and its electrical response at nonzero CHAR."
         ],
         [
           13,
@@ -402,7 +402,7 @@
           20,
           20,
           "Dock indicator",
-          "The turquoise light confirms the adjacent Nixie is active. Close any gap and take both modules out of bypass. Gate changes reach the tube one sample later."
+          "The turquoise light confirms the adjacent Cold Cathode is active. Close any gap and take both modules out of bypass. Gate changes reach the tube one sample later."
         ]
       ],
       "markerEdges": [
