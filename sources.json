@@ -7,7 +7,7 @@
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
-      "revision": "f9194f3375c8bde2121b7ebebcd4f61756e1eb5b"
+      "revision": "5fad4981053444e2aa0dead1c22496b8a81b266f"
     },
     "patchport": {
       "repository": "rewired/signal-cult-patchport",
