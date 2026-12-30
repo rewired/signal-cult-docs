@@ -338,52 +338,12 @@
           50,
           66,
           32,
-          "MAG",
-          "Magnetic audio pickup with harmonics controlled by FLUX."
-        ],
-        [
-          372,
-          82,
-          66,
-          32,
-          "OPT",
-          "Optical audio at absolute RPM × BARS ÷ 60 Hz. SHAPE adds harmonics. GAP softens them and reduces the level."
-        ],
-        [
-          372,
-          114,
-          66,
-          32,
-          "COMM",
-          "Electrical commutation pulses at the magnetic pickup frequency. Use as an audio source."
-        ],
-        [
-          372,
-          146,
-          66,
-          32,
-          "BODY",
-          "Mechanical audio alone. Fan, bearing and case resonances follow shaft motion. A 7 Hz high-pass reduces DC."
-        ],
-        [
-          372,
-          178,
-          66,
-          32,
-          "OUT",
-          "Main audio mix. BLEND chooses the pickup balance and BODY adds motor noise. Peaks above 7 V are compressed."
-        ],
-        [
-          372,
-          212,
-          66,
-          32,
           "RPM",
           "Signed speed at 750 RPM per volt. −10 V and +10 V mark the reverse and forward limits."
         ],
         [
           372,
-          244,
+          82,
           66,
           32,
           "PHASE",
@@ -391,7 +351,7 @@
         ],
         [
           372,
-          276,
+          114,
           66,
           32,
           "ENERGY",
@@ -399,11 +359,51 @@
         ],
         [
           372,
-          308,
+          146,
           66,
           32,
           "INDEX",
           "A 10 V pulse lasting about 1 ms marks the geared zero crossing. It arms after half a geared turn. Reverse startup at zero does not fire it."
+        ],
+        [
+          372,
+          180,
+          66,
+          32,
+          "MAG",
+          "Magnetic audio pickup with harmonics controlled by FLUX."
+        ],
+        [
+          372,
+          212,
+          66,
+          32,
+          "OPT",
+          "Optical audio at absolute RPM × BARS ÷ 60 Hz. SHAPE adds harmonics. GAP softens them and reduces the level."
+        ],
+        [
+          372,
+          244,
+          66,
+          32,
+          "COMM",
+          "Electrical commutation pulses at the magnetic pickup frequency. Use as an audio source."
+        ],
+        [
+          372,
+          276,
+          66,
+          32,
+          "BODY",
+          "Mechanical audio alone. Fan, bearing and case resonances follow shaft motion. A 7 Hz high-pass reduces DC."
+        ],
+        [
+          372,
+          308,
+          66,
+          32,
+          "OUT",
+          "Main audio mix. BLEND chooses the pickup balance and BODY adds motor noise. Peaks above 7 V are compressed."
         ]
       ],
       "markerEdges": [
