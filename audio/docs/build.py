@@ -118,7 +118,7 @@ if not site and not args.manuals_only:
         stage = Path(folder)
         archive = stage / f'{prefix}-Patches.zip'
         with ReleaseZip(archive, compresslevel=2) as z:
-            for path in [*patches, examples / 'README.md']:
+            for path in [*patches, examples / 'README.md', *sorted(examples.glob('*/Guide.md')), examples / 'rotor/Iron Return.wav']:
                 z.write(path, path.relative_to(examples))
             for path in [root / 'LICENSE', root / 'NOTICES.md', *sorted((root / 'licenses').glob('*.txt'), key=Path.as_posix)]:
                 z.write(path, path.relative_to(root))
@@ -126,6 +126,7 @@ if not site and not args.manuals_only:
             z.write(root / 'docs' / 'START HERE.txt', 'START HERE.txt')
             z.write(kit / 'docs' / 'signal cult.vcvm', 'signal cult.vcvm')
             z.write(kit / 'docs' / 'classic' / 'signal cult.vcvm', 'classic/signal cult.vcvm')
+            z.write(root / 'FilterRite.html', 'FilterCult.html')
             for name in manuals:
                 z.write(root / f'{name}.html', f'{name}.html')
 
