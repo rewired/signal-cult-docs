@@ -6,7 +6,7 @@ Open Cellular Current.vcv for Reaction Diffusion and Flow Field. See Cellular Cu
 
 Open Quarter Turn.vcv for the Tile Sampler and Video Quantizer demo. See Quarter Turn.md for dependencies. Select a stereo device in Audio 2, press Shift+1 and click RUN. Press Shift+7 and change STEPS from 4 to 8.
 
-Video export uses ffmpeg. For clips and animated GIFs, install both ffmpeg and ffprobe. On Windows, add the bin folder to your user Path. On macOS and Linux, use your package manager. Restart Rack after installation. Keep source files unchanged at their original paths for offline rendering.
+Media plays uncompressed WAV files without external tools. Video export uses ffmpeg. For clips and animated GIFs, install both ffmpeg and ffprobe. On Windows, add the bin folder to your user Path. On macOS and Linux, use your package manager. Restart Rack after installation. Keep source files unchanged at their original paths for offline rendering.
 Official FFmpeg downloads: https://ffmpeg.org/download.html
 Windows builds linked by FFmpeg: https://www.gyan.dev/ffmpeg/builds/
 
