@@ -104,7 +104,9 @@
   "titleSuffix": "rotor · Signal Cult Audio",
   "assets": {
     "Rotor-dark": "media/Rotor-dark.png",
-    "Rotor-light": "media/Rotor-light.png"
+    "Rotor-light": "media/Rotor-light.png",
+    "Gearbox-dark": "media/Gearbox-dark.png",
+    "Gearbox-light": "media/Gearbox-light.png"
   },
   "pages": [
     {
@@ -447,6 +449,50 @@
       "lead": "rotor spins a virtual shaft at up to 7,500 RPM in either direction. POLES sets the number of magnetic cycles per turn. BARS independently sets the optical cycles per turn. The bearing and fan follow the shaft. Drag each knob center vertically for the base value and its ring for Influence from −100% to +100%. Each CV jack takes ±10 V. At +100% Influence, +5 V adds half the range. Negative Influence reverses modulation. The dot shows the result on the selected voice. Percentage controls span 0–100% except WIDTH (5–95%).",
       "tryIt": "Listen to BODY at low volume. Choose FLYWHEEL and COAST. Hold a high gate at RUN for two seconds and release it. Watch the shaft lose speed. Repeat in SERVO to hear the brake. Choose FREE, hold RUN high and increase LOAD until the motor stalls. Reduce LOAD to restart. For pitch tracking, choose FLUX and SERVO, set LOAD and WOBBLE to zero and PITCH to +2 octaves with no V/OCT cable. With 8 poles the pitch stops at 1,000 Hz. Choose 16 poles to reach about 1,046.5 Hz at 3,140 RPM. Keep 16 poles and listen to OPT. Switch BARS from 16 to 32. O doubles while M stays steady. Raise SHAPE to 100% and sweep GAP with a slow LFO and positive Influence. Listen for the softer and quieter tone as the sensor moves away. For PWM, choose 8 bars and set GAP to 0.5 mm. Keep SHAPE at 100%. Patch a slow ±5 V triangle to WIDTH, leave its center at 50% and turn the ring to +80%. Watch the bars sweep between 14% and 86% while O stays steady. To hear phase cancellation, unplug WIDTH CV. Set POLES and BARS to 8, WIDTH and BLEND to 50%, GAP to 0.5 mm and FLUX, SHAPE and BODY to zero. Listen to OUT as you turn ANGLE from 0° through 22.5° to 45°. The sound almost disappears halfway and returns. For a slow sweep, set ANGLE to zero and feed a ±5 V triangle at +12.5% Influence.",
       "keywords": "brush flux flywheel step turbine dynamo coast servo free voltage speed rotation machine motor bearing noise magnetic optical pole count reverse shaft gate PWM width duty cycle pulse gap bars IR angle position phase modulation cancellation"
+    },
+    {
+      "id": "gearbox",
+      "name": "gearbox",
+      "group": "Oscillator",
+      "title": "gearbox — Shaft clock",
+      "image": "Gearbox",
+      "w": 150,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          50,
+          126,
+          181,
+          "Ratio and rate",
+          "ROTOR LEFT asks for a rotor on the left. ROTOR LINKED shows the effective cycles per motor turns, signed frequency in Hz and absolute pulse rate per minute for the voice selected on rotor. In reverse, PHASE runs backwards. INDEX still pulses on each crossing."
+        ],
+        [
+          12,
+          242,
+          126,
+          48,
+          "Turns",
+          "Set 1–128 shaft turns per group of cycles. Double this value to halve the clock rate. At +100% Influence, +10 V adds 127 turns, limited to 128."
+        ],
+        [
+          12,
+          290,
+          126,
+          48,
+          "Cycles",
+          "Set 1–16 geared cycles per group of turns. At +100% Influence, +10 V adds 15 cycles. The ratio affects PHASE and INDEX together. A shift preserves phase, including at a standstill."
+        ]
+      ],
+      "markerEdges": [
+        "right",
+        "left",
+        "left"
+      ],
+      "lead": "Place gearbox directly to the right of rotor. Use the existing PHASE and INDEX outputs on rotor. The local menu settings resume when you bypass or remove gearbox. Both jacks take ±10 V on channel one for all voices. Drag the center vertically for the integer base and the ring for signed Influence from −100% to +100%. Negative values invert modulation. The dot shows the rounded, limited result.",
+      "tryIt": "Set TURNS to 16 and CYCLES to 1. At 3,000 RPM expect 3.125 Hz or 187.5 pulses per minute. Raise CYCLES to 2 to double the pulse rate without changing pitch. Set its ring to +20% and apply +10 V to see 5:16. Bypass gearbox and check the local ratio on rotor.",
+      "keywords": "expander rotor divider multiplier LFO shaft clock gear ratio"
     }
   ],
   "siblingLinks": []
