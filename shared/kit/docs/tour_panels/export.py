@@ -214,6 +214,12 @@ def job(folder, file, theme, mode, fonts):
     export = json.loads(file.read_text("utf8"))
     model = export["model"]
     layout = rack_layout(export)
+    # Kit output jacks swap their artwork on inverted output cards.
+    inverted = {node["outputId"] for node in export["widgetTree"]["children"]
+                if node["class"] == "sc::ui::OutputPort" and "outputId" in node}
+    for port in layout["ports"]:
+        if port["type"] == "output" and port["id"] in inverted:
+            port["inverted"] = True
     layout.update(screws=[], title="Pitch Halo" if model == "Ascend" else model)
     name = model
     if model == "Drift":

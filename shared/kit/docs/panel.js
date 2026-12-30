@@ -101,7 +101,7 @@ const SCPanel = (() => {
       for (const p of layout.ports) {
         const port=add(body,'g',{'data-port':p.type+'-'+p.id,transform:'translate('+p.x+' '+p.y+') scale('+p.width/24+')'})
         add(port,'title',{},p.name+' · '+p.type)
-        const silver = p.type === 'output' ? !dark : dark
+        const silver = p.type === 'output' && !p.inverted ? !dark : dark
         use(port,silver?'silver':'black',0,0)
       }
     }
