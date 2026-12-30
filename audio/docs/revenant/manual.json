@@ -4,6 +4,11 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
+    "rotor": {
+      "site": "../rotor/#rotor",
+      "offline": "rotor.html#rotor",
+      "versioned": "SignalCultAudio-{version}-rotor-Manual.html#rotor"
+    },
     "hotcathode": {
       "site": "../hot-cathode/#hot-cathode",
       "offline": "Hot Cathode.html#hot-cathode",

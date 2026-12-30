@@ -106,6 +106,7 @@ MANUALS = {
     'audio/revenant': 'Revenant.html',
     'audio/nixie': 'Cold Cathode.html',
     'audio/hot-cathode': 'Hot Cathode.html',
+    'audio/rotor': 'rotor.html',
     'audio/particles': 'Particles.html',
     'video': 'Signal Cult - Visual Manual.html', 'link': 'Signal Cult Link.html',
     'patchport': 'Patchport.html',
