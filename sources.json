@@ -3,7 +3,7 @@
   "sources": {
     "rack": {
       "repository": "rewired/signal-cult-rack-plugin",
-      "revision": "383dedd352c580f4e11fd5e749aa908bac93f786"
+      "revision": "8d54ccecb76cc0d9eed3d79b201d4595fcc82850"
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
