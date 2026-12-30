@@ -127,7 +127,7 @@
           108,
           36,
           "Bias",
-          "Set the grid bias supply from 0 to 3.3 V. The grid draws current through a resistor, so the actual grid voltage can be lower. Sweep around 2.5 V to change the symmetry of the distortion."
+          "Set the grid bias supply from 0 to 3.3 V. The grid draws current through a resistor, so the actual grid voltage can be lower. Sweep around 2.24 V to change the symmetry of the distortion."
         ],
         [
           12,
@@ -278,8 +278,8 @@
         "top",
         "bottom"
       ],
-      "body": "<p>Drag a knob centre vertically to set its base value. The outer ring sets signed Influence from −100% to +100%. Each CV input accepts ±10 V. With a cable attached the arc shows the span and the dot follows the effective setting. Disconnect the cable to return to the base value.</p><p>The model follows the Korg 6P1 Basic Circuit with estimated buffer characteristics. It assumes warm filaments. Rack bypass routes each physical input directly to its corresponding output.</p>",
-      "tryIt": "Patch a sine into IN L / MONO and listen to OUT L/MONO at low volume. Start at 12 V with LOAD at 330 kΩ and MIX at 100%. Raise DRIVE from 1× to 3×. Lower SUPPLY, then sweep BIAS slowly around 2.5 V. Listen for changes in the overtones and compare the two current meters. Patch a triangle into IN R to make the two meters diverge.",
+      "body": "<p>Drag a knob centre vertically to set its base value. The outer ring sets signed Influence from −100% to +100%. Each CV input accepts ±10 V. With a cable attached the arc shows the span and the dot follows the effective setting. Disconnect the cable to return to the base value.</p><p>Right-click the panel and select Circuit to choose A - Original or B - Calibrated. B is the default and uses smooth fitted plate and grid curves. The circuit selection preserves the knob positions and resets the internal capacitors. Mute before switching. For a continuous comparison, run two modules in parallel and crossfade their outputs. Set BIAS to 2.50 V for A and 2.24 V for B to compare their original operating points. Set identical bias voltages to isolate the circuit changes.</p><p>The model follows the Korg 6P1 Basic Circuit with estimated buffer characteristics. It assumes warm filaments. Rack bypass routes each physical input directly to its corresponding output.</p>",
+      "tryIt": "Patch a sine into IN L / MONO and listen to OUT L/MONO at low volume. Start at 12 V with LOAD at 330 kΩ and MIX at 100%. Raise DRIVE from 1× to 3×. Lower SUPPLY, then sweep BIAS slowly around 2.24 V. Listen for changes in the overtones and compare the two current meters. Patch a triangle into IN R to make the two meters diverge.",
       "keywords": "Nutube 6P1 Korg JFET distortion saturation bias stereo twin triode"
     }
   ],
