@@ -153,7 +153,7 @@ function streamGuide(k){
    <p>Keep leading silence when exporting stems. The longest WAV sets the duration when Media is empty. Load a timed clip or master WAV in Media to use its duration instead. Shorter files end in silence and longer files stop at the master boundary. Different sample rates share elapsed time.</p>
    <p>PLAYHEAD covers IN to OUT from 0 to 10 V. A steady voltage holds the cursor and silences audio. Media also provides CLK, reverse trim and ping-pong. A distant seek can briefly mute an uncached page. While tracks are active, Media delays its own audio by one Rack sample to match the expander.</p>
    <h2>Keep your files together</h2>
-   <p>Rack saves file paths and row assignments. Keep the WAVs in place. A missing file leaves its pair silent. Use the file menu to replace it or reload all files. Editing the list reloads the bank, so prepare it before a take.</p>`
+   <p>Rack saves file paths and row assignments. Keep the WAVs in place. A missing file leaves its pair silent. Use the file menu to replace it or reload all files. Splitting or copying a ready file keeps playback running. Adding, replacing, clearing or reloading files restarts the bank, so prepare those changes before a take.</p>`
   return
  }
  if(k==='ShaderRite'){
