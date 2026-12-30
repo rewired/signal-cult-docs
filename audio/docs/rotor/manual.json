@@ -283,7 +283,7 @@
           114,
           121,
           "Shaft display",
-          "Read signed RPM, M (MAG Hz), O (OPT Hz) and relative energy. Count the bars on the disc or read BARS and the effective WIDTH percentage beside it. The triangle and IR angle track the receiver on the selected voice. O shows the nominal optical frequency at a fixed angle. The highlighted bar follows the shaft at 1/128 speed so you can see direction. At high bar counts very narrow markings blend into a shaded ring. RUN LOW indicates a closed gate at rest. COAST shows passive rundown and BRAKING shows active deceleration. NO TORQUE means the drive control is at zero. OVERLOAD means the drive cannot overcome resistance. BRAKED means the brake is holding the shaft. RPM LIMIT indicates a target above 7,500 RPM and SOFT LIMIT indicates high mixed levels. SCANNING indicates receiver motion while the motor is at rest."
+          "Read signed RPM, M (MAG Hz), O (OPT Hz) and relative energy. Count the bars on the disc or read BARS and the effective WIDTH percentage beside it. The triangle and IR angle track the receiver on the selected voice. O shows the nominal optical frequency at a fixed angle. The highlighted bar follows the geared phase. /16 means one cycle per 16 turns. 3:2 means three cycles per two turns. At high speeds the image can appear stationary or turn backwards due to the display refresh rate. At high bar counts very narrow markings blend into a shaded ring. RUN LOW indicates a closed gate at rest. COAST shows passive rundown and BRAKING shows active deceleration. NO TORQUE means the drive control is at zero. OVERLOAD means the drive cannot overcome resistance. BRAKED means the brake is holding the shaft. RPM LIMIT indicates a target above 7,500 RPM and SOFT LIMIT indicates high mixed levels. SCANNING indicates receiver motion while the motor is at rest."
         ],
         [
           252,
@@ -307,7 +307,7 @@
           114,
           21,
           "Poles",
-          "Choose 2, 4, 8, 16, 32 or 64 magnetic periods per shaft turn. MAG frequency in Hz equals absolute RPM × POLES ÷ 60. The ceilings are 250, 500, 1,000, 2,000, 4,000 and 8,000 Hz respectively. A change retunes the pickup immediately with a short audio transition. In FREE the resulting speed also depends on torque and load. POLES sets the pitch reference for the motor. Match BARS to POLES for unison."
+          "Choose 2, 4, 8, 16, 32 or 64 magnetic periods per shaft turn. MAG frequency in Hz equals absolute RPM × POLES ÷ 60. The ceilings are 250, 500, 1,000, 2,000, 4,000 and 8,000 Hz respectively. A change retunes the pickup immediately with a short audio transition. In FREE the resulting speed also depends on torque and load. POLES sets the pitch reference for the motor. Match BARS to POLES for unison. Open POLES or right-click rotor to find Gearbox (PHASE + INDEX). Choose Motor turns (1–128) and Output cycles (1–16). Rates in the menu use the displayed voice at the moment the submenu opens. The same ratio applies to all voices. Each voice tracks its own shaft."
         ],
         [
           252,
@@ -347,7 +347,7 @@
           66,
           32,
           "PHASE",
-          "The geared shaft position sweeps from −5 to +5 V over 128 motor turns. Reverse moves the other way."
+          "A bipolar sawtooth sweeps from −5 to +5 V. Reverse moves the other way. Frequency in Hz is absolute RPM × Output cycles ÷ (60 × Motor turns). Set 16 turns and one cycle at 960 RPM for a 1 Hz LFO. Patch PHASE to WIDTH on another rotor and raise Influence. Double Motor turns to halve the modulation rate. Shifting preserves phase and leaves the audio pickups alone. The default is one cycle per 128 turns."
         ],
         [
           372,
@@ -363,7 +363,7 @@
           66,
           32,
           "INDEX",
-          "A 10 V pulse lasting about 1 ms marks the geared zero crossing. It arms after half a geared turn. Reverse startup at zero does not fire it."
+          "A 10 V pulse marks the geared wrap in either direction. A half-cycle re-arms the detector, so reversing at reset does not create an immediate pulse. Pulses last about 1 ms or until the next half-cycle, whichever comes first. The fastest setting is 16:1, up to 2,000 pulses per second at 7,500 RPM. At high rates downstream modules can miss short triggers. Try 1:16 at 3,008 RPM for two pulses per beat at 94 BPM."
         ],
         [
           372,
