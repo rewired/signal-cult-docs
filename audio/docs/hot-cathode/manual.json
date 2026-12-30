@@ -99,7 +99,9 @@
   "titleSuffix": "Hot Cathode · Signal Cult Audio",
   "assets": {
     "HotCathode-light": "media/HotCathode-light.webp",
-    "HotCathode-dark": "media/HotCathode-dark.webp"
+    "HotCathode-dark": "media/HotCathode-dark.webp",
+    "ECC83-light": "media/ECC83-light.webp",
+    "ECC83-dark": "media/ECC83-dark.webp"
   },
   "pages": [
     {
@@ -278,9 +280,189 @@
         "top",
         "bottom"
       ],
-      "body": "<p>Drag a knob centre vertically to set its base value. The outer ring sets signed Influence from −100% to +100%. Each CV input accepts ±10 V. With a cable attached the arc shows the span and the dot follows the effective setting. Disconnect the cable to return to the base value.</p><p>Right-click the panel and select Circuit to choose A - Original or B - Calibrated. B is the default and uses smooth fitted plate and grid curves. The circuit selection preserves the knob positions and resets the internal capacitors. Mute before switching. For a continuous comparison, run two modules in parallel and crossfade their outputs. Set BIAS to 2.50 V for A and 2.24 V for B to compare their original operating points. Set identical bias voltages to isolate the circuit changes.</p><p>The model follows the Korg 6P1 Basic Circuit with estimated buffer characteristics. It assumes warm filaments. Rack bypass routes each physical input directly to its corresponding output.</p>",
+      "body": "<p>Drag a knob centre vertically to set its base value. The outer ring sets signed Influence from −100% to +100%. Each CV input accepts ±10 V. With a cable attached the arc shows the span and the dot follows the effective setting. Disconnect the cable to return to the base value.</p><p>Right-click the panel and choose Tube type. The default 6P1 and the ECC83 / 12AX7 share knob positions and CV depths. The ranges of BIAS, SUPPLY and LOAD change with the tube. For 6P1, select Circuit to choose A - Original or B - Calibrated. B is the default and uses smooth fitted plate and grid curves. The circuit selection preserves the knob positions and resets the internal capacitors. Mute before switching. For a continuous comparison, run two modules in parallel and crossfade their outputs. Set BIAS to 2.50 V for A and 2.24 V for B to compare their original operating points. Set identical bias voltages to isolate the circuit changes.</p><p>The model follows the Korg 6P1 Basic Circuit with estimated buffer characteristics. It assumes warm filaments. Rack bypass routes each physical input directly to its corresponding output.</p>",
       "tryIt": "Patch a sine into IN L / MONO and listen to OUT L/MONO at low volume. Start at 12 V with LOAD at 330 kΩ and MIX at 100%. Raise DRIVE from 1× to 3×. Lower SUPPLY, then sweep BIAS slowly around 2.24 V. Listen for changes in the overtones and compare the two current meters. Patch a triangle into IN R to make the two meters diverge.",
-      "keywords": "Nutube 6P1 Korg JFET distortion saturation bias stereo twin triode"
+      "keywords": "Nutube 6P1 Korg JFET distortion saturation bias stereo twin triode ECC83 12AX7 tube type"
+    },
+    {
+      "id": "ecc83",
+      "name": "ECC83 / 12AX7",
+      "group": "Distortion",
+      "title": "Hot Cathode — ECC83 / 12AX7",
+      "lead": "Right-click Hot Cathode and choose Tube type → ECC83 / 12AX7. The two glass-enclosed triodes process left and right independently. The steady orange light represents the warm heater.",
+      "image": "ECC83",
+      "w": 450,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          47,
+          108,
+          36,
+          "Drive",
+          "Set the input gain from 0 to 6×. At 1× a ±5 V Rack signal drives the circuit at ±0.5 V. Raise it to flatten peaks and hear stronger harmonics."
+        ],
+        [
+          12,
+          85,
+          108,
+          36,
+          "Bias",
+          "Set the grid bias from −4 to 0 V. More negative values move the stage towards cutoff."
+        ],
+        [
+          12,
+          123,
+          108,
+          36,
+          "Load",
+          "Set the plate load from 22 to 100 kΩ. Higher resistance usually increases small-signal gain."
+        ],
+        [
+          12,
+          161,
+          108,
+          36,
+          "Supply",
+          "Set the high voltage supply from 150 to 300 V. The plate voltage is lower under load. Fast changes may produce transients."
+        ],
+        [
+          12,
+          199,
+          108,
+          36,
+          "Level",
+          "Scale the processed signal from 0 to 2× before mixing. Lower LEVEL when increasing DRIVE or LOAD."
+        ],
+        [
+          12,
+          237,
+          108,
+          36,
+          "Mix",
+          "Blend from the delayed dry signal at 0% to fully processed audio at 100%. Both paths have 15 samples of nominal filter delay."
+        ],
+        [
+          12,
+          275,
+          108,
+          36,
+          "In L / Mono",
+          "Patch a mono signal or the left side of a stereo pair. Both audio inputs use the first channel. A disconnected left input supplies 0 V."
+        ],
+        [
+          12,
+          313,
+          108,
+          36,
+          "In R",
+          "Feed the second triode with the right channel. Unplug this input to use the left signal on both sides."
+        ],
+        [
+          379,
+          47,
+          58,
+          36,
+          "Plate A",
+          "Plate voltage of the left triode divided by 30, limited to 0–10 V. Includes the resting voltage."
+        ],
+        [
+          379,
+          85,
+          58,
+          36,
+          "Plate B",
+          "Plate voltage of the right triode divided by 30, limited to 0–10 V. Includes the resting voltage."
+        ],
+        [
+          379,
+          123,
+          58,
+          36,
+          "Grid A",
+          "Grid current of the left triode as 0–10 V CV. Each 50 µA produces 1 V. Try it on a filter cutoff."
+        ],
+        [
+          379,
+          161,
+          58,
+          36,
+          "Grid B",
+          "Grid current of the right triode as 0–10 V CV. Each 50 µA produces 1 V. Try it on a filter cutoff."
+        ],
+        [
+          379,
+          199,
+          58,
+          36,
+          "Glow A",
+          "Smoothed left anode current, 1 V per 0.2 mA up to 10 V. The time constant is about 18 ms. GLOW follows current independently of the heater light."
+        ],
+        [
+          379,
+          237,
+          58,
+          36,
+          "Glow B",
+          "Smoothed right anode current, 1 V per 0.2 mA up to 10 V. The time constant is about 18 ms. GLOW follows current independently of the heater light."
+        ],
+        [
+          379,
+          275,
+          58,
+          36,
+          "Out L / Mono",
+          "Processed left audio. For mono, use this output alone. It does not sum the two channels. The wet signal is polarity corrected and DC filtered. The final output is limited to ±12 V."
+        ],
+        [
+          379,
+          313,
+          58,
+          36,
+          "Out R",
+          "Processed right audio. The wet signal is polarity corrected and DC filtered. The final output is limited to ±12 V."
+        ],
+        [
+          127,
+          48,
+          244,
+          181,
+          "Twin triode",
+          "The left and right anode assemblies share a glass envelope. The heater remains lit at low or zero plate current. Use the current bars to follow signal changes."
+        ],
+        [
+          127,
+          239,
+          244,
+          105,
+          "Operating point",
+          "Compare the smoothed plate currents in milliamps and the effective supply voltage, bias setting and load resistance after CV."
+        ]
+      ],
+      "markerEdges": [
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "bottom",
+        "bottom",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "bottom",
+        "top",
+        "bottom"
+      ],
+      "body": "<p>The ECC83 uses a fixed negative grid bias. A positive grid swing draws current and charges the input capacitor. Strong peaks can briefly change the response of the following notes. The output is scaled down to keep the gain useful in Rack.</p><p>Drag a knob centre vertically to change its saved value. Drag its ring to change signed Influence from −100% to +100%. Each CV input accepts ±10 V. The display shows the effective voltages and load. A tube change preserves normalized knob positions and CV depths and resets the internal circuit. The type is saved with the patch. Switch back to 6P1 to access its Circuit menu.</p>",
+      "tryIt": "Send a sine into IN L / MONO and listen to OUT L/MONO. Set SUPPLY to 250 V, LOAD to 100 kΩ, BIAS to −1.30 V and MIX to 100%. Raise DRIVE slowly. Watch the current bars, then move BIAS towards zero and listen for changes in the overtones. Patch GRID A to a scope to see positive grid peaks.",
+      "keywords": "ECC83 12AX7 grid current compression overload bias heater plate stereo"
     }
   ],
   "siblingLinks": [
