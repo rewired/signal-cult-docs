@@ -4,6 +4,11 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
+    "nixie": {
+      "site": "../nixie/#nixie",
+      "offline": "Nixie.html#nixie",
+      "versioned": "SignalCultAudio-{version}-Nixie-Manual.html#nixie"
+    },
     "revenant": {
       "site": "../revenant/#revenant",
       "offline": "Revenant.html#revenant",
@@ -237,6 +242,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Nixie",
+      "href": "@@LINK:nixie@@"
+    },
     {
       "label": "Revenant",
       "href": "@@LINK:revenant@@"

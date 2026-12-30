@@ -8,6 +8,11 @@
   "title": "Filter Rite · Signal Cult Audio",
   "titleSuffix": "Filter Rite · Signal Cult Audio",
   "crossLinks": {
+    "nixie": {
+      "site": "../nixie/#nixie",
+      "offline": "Nixie.html#nixie",
+      "versioned": "SignalCultAudio-{version}-Nixie-Manual.html#nixie"
+    },
     "tension": {
       "site": "../tension/#tension",
       "offline": "Tension.html#tension",
@@ -82,6 +87,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Nixie",
+      "href": "@@LINK:nixie@@"
+    },
     {
       "label": "Tension",
       "href": "@@LINK:tension@@"
