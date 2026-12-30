@@ -56,7 +56,7 @@ def prepare(config, *, site, project_root):
    if model in ('VectorShape','VectorText','VectorSvg','VectorArray','VectorMerge','VectorSelect','VectorTransform','VectorStyle'):return VECTOR
    if model=='Ascend':return [VIDEO,MASK,CHANNEL,VECTOR][port]
    if model=='VectorScope' and port>=2:return CV
-   if model=='Media' and port in (1,2,3):return AUDIO
+   if model=='MediaTracks' or (model=='Media' and port in (1,2,3)):return AUDIO
    if model=='LumaProbe':return (CV,AUDIO,TIMING)[port]
    if (dest,inlet) in (('Blend',2),('Feedback',6),('DistanceTransform',0)) or (dest=='BlendPlus' and inlet in range(1,16,2)):return MASK
    if (model in ('DistanceField','SdfBoolean','VectorRender') and port==3) or (model=='DistanceTransform' and port==0) or (dest=='SdfBoolean' and inlet<4):return SDF
@@ -214,7 +214,7 @@ def prepare(config, *, site, project_root):
  assert crt['lockExamples'][0]['mask']!=crt['lockExamples'][1]['mask']
  # Live endpoints use dedicated instructions. Preserve the raw Tape Loop JSON tokens.
  streams={}
- for key,width in [('VideoSend',180),('VideoReceive',180),('Splice',210),('Plate',120),('Mesh',540),('MeshCV',180),
+ for key,width in [('MediaTracks',540),('VideoSend',180),('VideoReceive',180),('Splice',210),('Plate',120),('Mesh',540),('MeshCV',180),
                    ('ShaderRite',360),('ShaderRiteCV',240),('ShaderRiteAudio',180),
                    ('Scenes',300),('ScenesPlus',180),('ScenesPlus16',360),
                    ('Ascend',405),('VectorText',360),('TextCue',180),('VectorShape',180),('VectorSvg',240),('VectorArray',180),('VectorMerge',180),
@@ -245,6 +245,7 @@ def prepare(config, *, site, project_root):
  # Keep the custom panel tours in the same chapter sequence as the captured examples.
  chapters=list(db)
  for after,group,slugs in [
+  ('Media','Project & playback',['MediaTracks']),
   ('FormatMaster','Project & playback',['Scenes','ScenesPlus','ScenesPlus16']),
   ('SdfBoolean','Masks & distance',['Islands']),
   ('Noise','Generators',['ReactionDiffusion','FlowField']),

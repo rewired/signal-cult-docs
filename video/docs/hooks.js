@@ -31,6 +31,7 @@ const keywords={
  Relief:'tidal memory molten tide',ReactionDiffusion:'tidal memory molten tide cellular current image processing',FlowField:'cellular current image processing',
  TileSampler:'quarter turn image processing',VideoQuantizer:'quarter turn image processing',
  ShaderRite:'glsl shadertoy custom shader buffer a 2-pass hot reload feedback mainimage maincv mainsound audio gpu',
+ MediaTracks:'stems wav stereo waveforms separate outputs synchronized transport expander',
  ShaderRiteAudio:'stereo fft spectrum waveform audio expander bpm clock gates telemetry hud rms peak',
  ShaderRiteCV:'glsl shadertoy expander chainable sidecar cv output bank smoothed slew',
  Scenes:'scene snapshot preset recall morph fade crossfade pads mpc launch cue learn automation drift score react hover preview note color palette',
@@ -135,6 +136,22 @@ function moltenTide(){
   ${SCManual.helpButton("molten")}`
 }
 function streamGuide(k){
+ if(k==='MediaTracks'){
+  document.title=streams[k].name+' · Signal Cult Video'
+  view.innerHTML=`<div class="eyebrow">${chapterHeading(keys.indexOf(k))}</div><h1>${streams[k].name}</h1>
+   <p class="lead">Place this 36 HP expander directly to the right of <a href="#Media">Media</a>. Load up to eight WAV files and patch each stereo pair independently.</p>
+   <template data-panel></template>
+   <h2>Listen to two stems</h2>
+   <ol><li>Leave Media empty. Drop two WAV files on Media Tracks or load them into rows 01 and 02. On Windows, Add WAV files also supports multiple selection. Use the row selectors for individual files on any platform.</li>
+   <li>Connect both pairs to separate stereo mixer channels. Turn down the mixer before listening. The two waveforms share a red playhead. Lower one fader to hear the other stem alone.</li>
+   <li>Enable PLAY on Media and press RESET. Both tracks return to IN. Pause playback and check that all jacks fall silent. Turn on LOOP to repeat the selected interval.</li></ol>
+   <h2>Match the timeline</h2>
+   <p>Keep leading silence when exporting stems. The longest WAV sets the duration when Media is empty. Load a timed clip or master WAV in Media to use its duration instead. Shorter files end in silence and longer files stop at the master boundary. Different sample rates share elapsed time.</p>
+   <p>PLAYHEAD covers IN to OUT from 0 to 10 V. A steady voltage holds the cursor and silences audio. Media also provides CLK, reverse trim and ping-pong. A distant seek can briefly mute an uncached page. While tracks are active, Media delays its own audio by one Rack sample to match the expander.</p>
+   <h2>Keep your files together</h2>
+   <p>Rack saves file paths and row assignments. Keep the WAVs in place. A missing file leaves its pair silent. Use the file menu to replace it or reload all files. Editing the list reloads the bank, so prepare it before a take.</p>`
+  return
+ }
  if(k==='ShaderRite'){
   document.title=streams[k].name+' · Signal Cult Video'
   view.innerHTML=`<div class="eyebrow">${chapterHeading(keys.indexOf(k))}</div><h1>${streams[k].name}</h1>
@@ -1192,6 +1209,7 @@ if(m.blueChannel)result='<div class="twos"><figure><img alt="Red channel" src="'
 view.innerHTML=`<div class="eyebrow">${chapterHeading(i)}</div><div class="row"><h1>${m.name}</h1><button class="cta" onclick="download(current)">Example patch ↓</button></div><p class="lead">${k==='Composite'?E(m.lead).replaceAll('CRT SIM','<a class="accent" href="#CrtSim">CRT SIM</a>'):E(m.lead)}</p>
 <p class="quicklinks">${['Fractal','FastBlur','Warp','Blend','Recorder'].includes(k)?'<a href="#labyrinth">Fly through a fractal ↗</a>':''}${Object.entries(tutorials).filter(([,t])=>t.key===k).map(([id,t])=>`<a href="#${id}">Tutorial · ${E(t.title)} ↗</a>`).join('')}${['DistanceField','DistanceTransform','SdfBoolean','Media','Warp','ColorRamp','Blend'].includes(k)?'<a href="#sdf">SDF Workshop · 4 patches ↗</a>':''}<button onclick="document.getElementById('example').scrollIntoView()">Watch the demo ↓</button>
 
+${k==='Media'?'<a href="#MediaTracks">Media Tracks · eight WAV stems ↗</a> ':''}
 ${['Media','FormatMaster','Recorder'].includes(k)?'<a href="#ffmpeg">FFmpeg and ffprobe ↗</a>':''}
 ${['FormatMaster','Recorder'].includes(k)?'<a href="#mp4">From performance to MP4 ↗</a>':''}
 </p>
