@@ -4,6 +4,11 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
+    "hotcathode": {
+      "site": "../hot-cathode/#hot-cathode",
+      "offline": "Hot Cathode.html#hot-cathode",
+      "versioned": "SignalCultAudio-{version}-HotCathode-Manual.html#hot-cathode"
+    },
     "nixie": {
       "site": "../nixie/#nixie",
       "offline": "Cold Cathode.html#nixie",
@@ -242,6 +247,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Hot Cathode",
+      "href": "@@LINK:hotcathode@@"
+    },
     {
       "label": "Cold Cathode",
       "href": "@@LINK:nixie@@"
