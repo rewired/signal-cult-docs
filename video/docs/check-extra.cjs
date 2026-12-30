@@ -50,7 +50,7 @@ module.exports = async ({page, assert, isOfflineFile}) => {
     await visit('start')
   }
   for (const [id, words] of [
-    ['MediaTracks', ['Listen to two stems', 'Match the timeline', 'PLAYHEAD', 'eight WAV files']],
+    ['MediaTracks', ['Listen to two stems', 'Match the timeline', 'PLAYHEAD', 'eight WAV files', 'Split into mono tracks', 'Split into stereo pairs', 'Right channel']],
     ['ShaderRiteAudio', ['Telemetry', 'iHistory', 'iSpectrum', 'iRMS']],
     ['ShaderRite', ['Ctrl+Enter', 'Raymarching Monolith', 'Four Echoes', 'Common', 'iBufferD', 'iBufferA', 'mainSound', 'hot-reload']],
     ['Mesh', ['Ping-Pong', 'Clip crossfade', 'SC_DISPLAY_01', 'Part / Material ID']],

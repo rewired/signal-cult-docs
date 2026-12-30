@@ -1,27 +1,27 @@
 88,60|Add WAV files|Fill empty rows from the top. Drop a group of WAV files onto the panel or select multiple files in Windows. If the selection exceeds the available rows, the current list stays intact.
 306,60|Transport and time|Read elapsed time and total duration in minutes, seconds and milliseconds. Dock directly to the right of Media to hear audio. Bypassing or removing the host silences all outputs.
-306,96|Waveforms|Each row shows the peak amplitude across channels on a common time axis. The red line shows playback position. The overview builds in the background. Empty rows and unreadable files show a message.
-97,96|Track 01 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,96|Track 01 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,96|Track 01 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,128|Track 02 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,128|Track 02 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,128|Track 02 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,160|Track 03 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,160|Track 03 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,160|Track 03 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,192|Track 04 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,192|Track 04 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,192|Track 04 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,224|Track 05 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,224|Track 05 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,224|Track 05 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,256|Track 06 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,256|Track 06 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,256|Track 06 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,288|Track 07 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,288|Track 07 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,288|Track 07 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
-97,320|Track 08 file|Choose an uncompressed PCM or float WAV. Hover to read its path. Open a loaded row to replace the file, reload all files or clear this row without moving other tracks.
-475,320|Track 08 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. For WAVs with more than two channels it averages odd channels.
-507,320|Track 08 right|Connect to a right mixer input. Mono files appear on both outputs. For WAVs with more than two channels this jack averages even channels. Full scale is ±5 V.
+306,96|Waveforms|Each row shows peaks on a common time axis. A single waveform combines the selected channels. With two mono waveforms the upper trace follows LEFT and the lower follows RIGHT. Mix shows the peak across the file. The red line shows playback position. The overview builds in the background. Empty rows and unreadable files show a message.
+97,96|Track 01 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,96|Track 01 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,96|Track 01 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,128|Track 02 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,128|Track 02 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,128|Track 02 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,160|Track 03 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,160|Track 03 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,160|Track 03 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,192|Track 04 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,192|Track 04 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,192|Track 04 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,224|Track 05 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,224|Track 05 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,224|Track 05 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,256|Track 06 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,256|Track 06 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,256|Track 06 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,288|Track 07 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,288|Track 07 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,288|Track 07 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.
+97,320|Track 08 file|Load a PCM or float WAV with 1–16 channels. Hover for its path. Open the file menu to split, assign each jack, copy to an empty track, replace, reload or clear.
+475,320|Track 08 left|Connect to a left or mono mixer input. This jack carries audio at ±5 V full scale. Left channel selects any source channel. Mix averages odd channels in multichannel files.
+507,320|Track 08 right|Connect to a right mixer input. Right channel selects any source channel. Mix mirrors mono and averages even channels in multichannel files. Full scale is ±5 V.

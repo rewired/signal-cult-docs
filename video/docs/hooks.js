@@ -31,7 +31,7 @@ const keywords={
  Relief:'tidal memory molten tide',ReactionDiffusion:'tidal memory molten tide cellular current image processing',FlowField:'cellular current image processing',
  TileSampler:'quarter turn image processing',VideoQuantizer:'quarter turn image processing',
  ShaderRite:'glsl shadertoy custom shader buffer a 2-pass hot reload feedback mainimage maincv mainsound audio gpu',
- MediaTracks:'stems wav stereo waveforms separate outputs synchronized transport expander',
+ MediaTracks:'stems multichannel wav mono channel routing stereo waveforms separate outputs synchronized transport expander',
  ShaderRiteAudio:'stereo fft spectrum waveform audio expander bpm clock gates telemetry hud rms peak',
  ShaderRiteCV:'glsl shadertoy expander chainable sidecar cv output bank smoothed slew',
  Scenes:'scene snapshot preset recall morph fade crossfade pads mpc launch cue learn automation drift score react hover preview note color palette',
@@ -145,6 +145,10 @@ function streamGuide(k){
    <ol><li>Leave Media empty. Drop two WAV files on Media Tracks or load them into rows 01 and 02. On Windows, Add WAV files also supports multiple selection. Use the row selectors for individual files on any platform.</li>
    <li>Connect both pairs to separate stereo mixer channels. Turn down the mixer before listening. The two waveforms share a red playhead. Lower one fader to hear the other stem alone.</li>
    <li>Enable PLAY on Media and press RESET. Both tracks return to IN. Pause playback and check that all jacks fall silent. Turn on LOOP to repeat the selected interval.</li></ol>
+   <h2>Split a multichannel WAV</h2>
+   <p>Load one 16-channel WAV into row 01 of an empty expander. Open its filename and choose Split into stereo pairs. Look for 1/2 through 15/16. Patch the last pair to hear channels 15 and 16. All eight rows share the same decoder.</p>
+   <p>Split into mono tracks mirrors one channel to both jacks per row when space permits. Otherwise each row holds two independent signals. For example, 1|2 sends channel 1 to LEFT and channel 2 to RIGHT. The upper and lower waveforms follow those jacks. An odd last channel feeds both jacks. Splitting uses the selected row first, then empty rows from the top. If space runs out, the layout stays unchanged.</p>
+   <p>For custom routing, set Left channel to 16 and Right channel to 3. Choose the same channel twice to mirror it, or use Copy to empty track for another pair. Two mono waveforms toggles the display. Stereo mix restores the default on this row. It averages odd channels on the left and even channels on the right, with mono on both jacks. Rack saves the assignments with the patch.</p>
    <h2>Match the timeline</h2>
    <p>Keep leading silence when exporting stems. The longest WAV sets the duration when Media is empty. Load a timed clip or master WAV in Media to use its duration instead. Shorter files end in silence and longer files stop at the master boundary. Different sample rates share elapsed time.</p>
    <p>PLAYHEAD covers IN to OUT from 0 to 10 V. A steady voltage holds the cursor and silences audio. Media also provides CLK, reverse trim and ping-pong. A distant seek can briefly mute an uncached page. While tracks are active, Media delays its own audio by one Rack sample to match the expander.</p>
