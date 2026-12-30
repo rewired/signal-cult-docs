@@ -464,9 +464,17 @@
           12,
           50,
           126,
-          181,
+          151,
           "Ratio and rate",
           "ROTOR LEFT asks for a rotor on the left. ROTOR LINKED shows the effective cycles per motor turns, signed frequency in Hz and absolute pulse rate per minute for the voice selected on rotor. In reverse, PHASE runs backwards. INDEX still pulses on each crossing."
+        ],
+        [
+          55,
+          205,
+          83,
+          33,
+          "VIS",
+          "Eight channels of 0–10 V from the displayed voice after CV. In order they carry geared phase, signed speed (5 V at rest), energy, bars (64 at 10 V), width (100% at 10 V), IR angle (0° at 5 V), gap (0.5–5 mm) and poles (64 at 10 V). A disconnected rotor sends zeros. Use Split to feed one eight-input Shader Rite bank."
         ],
         [
           12,
@@ -487,12 +495,13 @@
       ],
       "markerEdges": [
         "right",
+        "right",
         "left",
         "left"
       ],
-      "lead": "Place gearbox directly to the right of rotor. Use the existing PHASE and INDEX outputs on rotor. The local menu settings resume when you bypass or remove gearbox. Both jacks take ±10 V on channel one for all voices. Drag the center vertically for the integer base and the ring for signed Influence from −100% to +100%. Negative values invert modulation. The dot shows the rounded, limited result.",
-      "tryIt": "Set TURNS to 16 and CYCLES to 1. At 3,000 RPM expect 3.125 Hz or 187.5 pulses per minute. Raise CYCLES to 2 to double the pulse rate without changing pitch. Set its ring to +20% and apply +10 V to see 5:16. Bypass gearbox and check the local ratio on rotor.",
-      "keywords": "expander rotor divider multiplier LFO shaft clock gear ratio"
+      "lead": "Place gearbox directly to the right of rotor. Use the existing PHASE and INDEX outputs on rotor. The local menu settings resume when you bypass or remove gearbox. Both inputs take ±10 V on channel one for all voices. Drag the center vertically for the integer base and the ring for signed Influence from −100% to +100%. Negative values invert modulation. The dot shows the rounded, limited result.",
+      "tryIt": "Set TURNS to 16 and CYCLES to 1. At 3,000 RPM expect 3.125 Hz or 187.5 pulses per minute. Raise CYCLES to 2 to double the pulse rate without changing pitch. Set its ring to +20% and apply +10 V to see 5:16. Bypass gearbox and check the local ratio on rotor. Connect VIS to Split. With 16 bars expect 2.5 V on channel four. Change BARS to 32 to see 5 V.",
+      "keywords": "expander rotor divider multiplier LFO shaft clock gear ratio VIS Shader Rite display"
     }
   ],
   "siblingLinks": []
