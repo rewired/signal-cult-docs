@@ -66,6 +66,7 @@ if site:
         root / 'docs/nixie/media/Nixie-dark.webp',
         root / 'docs/hot-cathode/media/HotCathode-dark.webp',
         root / 'docs/rotor/media/Rotor-dark.png',
+        root / 'docs/rotor/media/Gearbox-dark.png',
         root / 'docs/nixie/media/NixieOverdrive-dark.webp',
         *(root.parent / f'particles/docs/captures/{name}-dark.png'
           for name in ('Imprint', 'Dust', 'Decay', 'Corrupt')),
