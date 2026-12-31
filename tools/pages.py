@@ -161,6 +161,16 @@ def shortcut_html(target):
             f'<a href="{target}">Open the manual</a></html>').encode()
 
 
+def caddy_shortcuts(manifest):
+    """Import inside the main site's Caddy block, outside the static Pages payload."""
+    lines = ['# Generated module links. Import inside the main site block.']
+    for name, entry in sorted(manifest.items()):
+        if 'redirect' in entry:
+            folder, chapter = entry['redirect'].split('#')
+            lines.append(f'redir /{name} "{PUBLIC_HOME.rstrip("/")}{folder}{{?query}}#{chapter}" 302')
+    return '\n'.join(lines) + '\n'
+
+
 def inventory(site):
     table = {}
     seen = {}
@@ -269,7 +279,9 @@ def assemble(job, *, activate=True):
             if path != site/"audio/plate/index.html" and path != site/"patchport/download/index.html"]
     (site/"sitemap.txt").write_bytes(("\n".join(urls) + "\n").encode())
     (site/"robots.txt").write_bytes(f"User-agent: *\nAllow: /\nSitemap: {PUBLIC_HOME}sitemap.txt\n".encode())
-    save(job/'manifest.json', inventory(site))
+    manifest = inventory(site)
+    save(job/'manifest.json', manifest)
+    (job/'module-shortcuts.caddy').write_bytes(caddy_shortcuts(manifest).encode())
     if activate:
         (job/'current.tmp').write_text(job.name)
         (job/'current.tmp').replace(CURRENT)
