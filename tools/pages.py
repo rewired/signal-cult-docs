@@ -149,6 +149,18 @@ def files(root):
             yield p.relative_to(root).as_posix(), p
 
 
+def shortcut_html(target):
+    """Static hosting fallback for the HTTP redirect served by the preview."""
+    if not re.fullmatch(r'/(?:audio|video|link|patchport)/(?:[a-z0-9-]+/)?#[A-Za-z0-9_-]+', target):
+        raise ValueError(f'Invalid chapter URL: {target}')
+    folder, chapter = target.split('#')
+    return (f'<!doctype html><html lang="en"><meta charset="utf-8"><title>Signal Cult manual</title>'
+            f'<meta name="robots" content="noindex">'
+            f'<script>location.replace("{folder}"+location.search+"#{chapter}")</script>'
+            f'<meta http-equiv="refresh" content="0;url={target}">'
+            f'<a href="{target}">Open the manual</a></html>').encode()
+
+
 def inventory(site):
     table = {}
     seen = {}
@@ -158,6 +170,7 @@ def inventory(site):
                 sys.exit('Case collision: ' + name)
         if name.casefold() in table:
             sys.exit('Duplicate file: ' + name)
+        redirect = None
         ext = path.suffix[1:]
         if ext in TOUR_TYPES and path.parent != site/'assets/3d':
             sys.exit('Unexpected payload: ' + name)
@@ -179,12 +192,25 @@ def inventory(site):
             if ext not in TYPES or not 0 < n < 100_000_000 or any(
                     part.startswith('.') for part in name.split('/')):
                 sys.exit('Unexpected payload: ' + name)
-            if ext == 'html' and (path.name not in ('index.html','404.html') or n > 6_000_000):
+            if ext == 'html' and n > 6_000_000:
                 sys.exit('Unexpected HTML: ' + name)
+            if ext == 'html' and path.name not in ('index.html','404.html'):
+                if not re.fullmatch(r'(audio|video|link|patchport)/[a-z0-9-]+[.]html', name) or n > 1024:
+                    sys.exit('Unexpected HTML: ' + name)
+                data = path.read_bytes()
+                match = re.search(rb'<a href="([^"]+)">', data)
+                if not match or data != shortcut_html(match[1].decode()):
+                    sys.exit('Invalid module shortcut: ' + name)
+                redirect = match[1].decode()
+                if not (site / redirect[1:].split('#')[0] / 'index.html').is_file():
+                    sys.exit('Missing manual for ' + name)
             with path.open('rb') as f:
                 if f.read(80).startswith(b'version https://git-lfs.github.com/spec/'):
                     sys.exit('LFS pointer: ' + name)
-        table[name.casefold()] = (name, dict(bytes=n, sha256=digest(path)))
+        entry = dict(bytes=n, sha256=digest(path))
+        if redirect:
+            entry['redirect'] = redirect
+        table[name.casefold()] = (name, entry)
     result = dict(table.values())
     if sum(f['bytes'] for f in result.values()) >= 1_000_000_000:
         sys.exit('Site exceeds size budget')
@@ -223,6 +249,12 @@ def assemble(job, *, activate=True):
                 target.write_bytes(text.encode())
             else:
                 shutil.copyfile(path, target)
+    shortcuts = job/'src/shared/build/module-shortcuts.json'
+    if shortcuts.is_file():
+        for name, route in read(shortcuts).items():
+            if not re.fullmatch(r'(audio|video|link|patchport)/[a-z0-9-]+[.]html', name) or name in seen:
+                sys.exit('Invalid or occupied shortcut: ' + name)
+            (site/name).write_bytes(shortcut_html('/' + route))
     (site/'404.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         '<title>Page not found · Signal Cult</title><h1>Page not found</h1>'
@@ -275,6 +307,15 @@ def server(job, port):
             if path == '/' and prefix != '/':
                 path = prefix[:-1]
             rel = path.removeprefix(prefix)
+            redirect = manifest.get(rel, {}).get('redirect')
+            if redirect:
+                folder, chapter = redirect.split('#')
+                query = '?' + url.query if url.query else ''
+                self.send_response(302)
+                self.send_header('Location', folder + query + '#' + chapter)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
             if path == prefix[:-1] or (path.startswith(prefix) and rel+'/index.html' in manifest):
                 self.send_response(301)
                 self.send_header('Content-Length', '0')

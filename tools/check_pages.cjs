@@ -15,7 +15,14 @@ const links = new Set()
 async function crawl() {
   while (pending.length) {
     const name = pending.pop()
-    const res = await fetch(base + name.split('/').map(encodeURIComponent).join('/'), {redirect:'error'})
+    const url = base + name.split('/').map(encodeURIComponent).join('/')
+    if (manifest[name].redirect) {
+      const shortcut = await fetch(url+'?from=rack', {redirect:'manual'})
+      assert.equal(shortcut.status,302,name)
+      assert.equal(shortcut.headers.get('location'),manifest[name].redirect.replace('#','?from=rack#'),name)
+      continue
+    }
+    const res = await fetch(url, {redirect:'error'})
     assert.equal(res.status, 200, name)
     const type = types[name.split('.').pop()] || 'application/octet-stream'
     assert.equal(res.headers.get('content-type').split(';')[0], type, name)

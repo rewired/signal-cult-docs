@@ -32,6 +32,28 @@ class SiteTest(unittest.TestCase):
             sub.mkdir(parents=True, exist_ok=True)
             (sub/'index.html').write_text(route)
 
+    def test_module_shortcuts(self):
+        config = self.job/'src/shared/build/module-shortcuts.json'
+        config.parent.mkdir()
+        pages.save(config, {'audio/drift.html': 'audio/drift/#all', 'video/shader-rite.html': 'video/#ShaderRite'})
+        pages.assemble(self.job)
+        self.assertNotIn('.html', (self.site/'sitemap.txt').read_text())
+        self.assertIn('location.search', (self.site/'audio/drift.html').read_text())
+        with pages.serving(self.job) as origin:
+            conn = http.client.HTTPConnection(origin.split('//')[1],timeout=5)
+            try:
+                for url, target in [('/audio/drift.html', '/audio/drift/#all'),
+                                    ('/video/shader-rite.html?q=a%20b&lang=en', '/video/?q=a%20b&lang=en#ShaderRite')]:
+                    conn.request('GET', url)
+                    response = conn.getresponse()
+                    self.assertEqual(response.status, 302)
+                    self.assertEqual(response.getheader('Location'), target)
+                    response.read()
+                conn.request('GET', '/audio/missing.html')
+                self.assertEqual(conn.getresponse().status, 404)
+            finally:
+                conn.close()
+
     def test_conflict(self):
         duplicate = self.job/'src/shared/_site/Link'
         duplicate.mkdir()

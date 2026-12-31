@@ -68,9 +68,16 @@ def build():
         ['node', ROOT / 'module_chapters.cjs'], cwd=PROJECT,
         input=json.dumps(routes).encode()))
     groups = defaultdict(list)
+    shortcuts = {}
     for slug, item in modules.items():
         chapter = chapters[slug]
         product = item['product']
+        key = item['path'].split('/')[1]
+        readable = re.sub('[^a-z0-9]+', '-', item['name'].lower().replace('+', ' plus ')).strip('-')
+        for stem in {key, readable, slug.lower()}:
+            alias = f'{product}/{stem}.html'
+            if shortcuts.setdefault(alias, item['route']) != item['route']:
+                raise ValueError(f'Ambiguous module shortcut: {alias}')
         label = escape(products['products'][product]['fullName'])
         name = escape(item['name'])
         route = escape(item['route'])
@@ -123,7 +130,10 @@ def build():
     body.insert(2, '<div class="actions">' + ''.join(links) + '</div>')
     render(products, 'modules/', 'Module index · Signal Cult for VCV Rack 2',
            'Browse Signal Cult Audio, Video, Link and Patchport by module. Read panel guides and open interactive Rack manuals.', '\n'.join(body))
-    print(f'{len(modules)} static module pages')
+    output = ROOT / 'build/module-shortcuts.json'
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(shortcuts, sort_keys=True), encoding='utf8')
+    print(f'{len(modules)} static module pages, {len(shortcuts)} shortcuts')
 
 
 if __name__ == '__main__':
