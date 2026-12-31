@@ -52,3 +52,24 @@ footer .brand-links a:first-child{margin-right:auto;color:var(--white);font-weig
 .paths+p{margin-top:36px}
 .guide .signal-paths{padding-bottom:0}
 @media(max-width:760px){.paths{grid-template-columns:1fr}}
+
+/* Static panel guides share the colors and typography of the manual. */
+.reference{--tone:var(--sc-audio);margin-bottom:52px;scroll-margin-top:24px}
+.reference.video{--tone:var(--sc-video-text)}
+.reference.link{--tone:var(--sc-link-text)}
+.reference .label i{background:var(--tone)}
+.guide .reference a:not(.primary),.reference h2{color:var(--tone)}
+.reference h1{font-size:clamp(36px,7vw,88px);overflow-wrap:anywhere}
+.reference ul,.reference-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 5vw;padding:0;list-style:none}
+.reference ul{margin-top:32px}
+.reference li,.reference dt{padding-top:18px;border-top:1px solid var(--line);font:22px/1.3 var(--sc-font-display)}
+.reference li p{margin-top:8px;font-family:var(--sc-font-body)}
+.reference-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:38px;align-items:start}
+.reference-grid aside{text-align:center}
+.reference-grid img{display:block;width:auto;max-width:100%;height:auto;max-height:62vh;margin:0 auto 20px}
+.reference-grid h2{font-size:clamp(26px,3vw,40px);margin-top:32px}
+.reference-grid dd{margin:8px 0 24px;color:var(--sc-body)}
+.reference-grid div{overflow-wrap:anywhere}
+.reference-grid p+p{margin-top:20px}
+@media(min-width:761px){.reference-grid aside{position:sticky;top:24px}}
+@media(max-width:760px){.reference ul,.reference-grid{grid-template-columns:1fr}}
