@@ -3,15 +3,15 @@
   "sources": {
     "rack": {
       "repository": "rewired/signal-cult-rack-plugin",
-      "revision": "cf361c00ed7e00fb514a152b710154429c5bd6c0"
+      "revision": "f52c15b634fc6d07b2867ae537f963805c4fb0b1"
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
-      "revision": "78392bd2b863f73f48074d88c8063326f7b924d7"
+      "revision": "10e13ae736ee2e4be2ddab6f4fe79f339a688cc4"
     },
     "patchport": {
       "repository": "rewired/signal-cult-patchport",
-      "revision": "be67da68c9c4f381f4aa5bebd7989c1bac66427f"
+      "revision": "9ea3fe6603ce7796b9c03465117f074593378cc3"
     }
   }
 }
