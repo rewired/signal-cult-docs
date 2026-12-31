@@ -97,6 +97,16 @@ def build():
                 f'<dt><a href="{route}/{pin}">{i} · {escape(title)}</a></dt><dd>{escape(text)}</dd>\n'
                 for i, (title, text, pin) in enumerate(chapter['points'], 1))
             details = f'<h2>Panel guide</h2><dl>{rows}</dl>'
+        if slug == 'Plate4P':
+            details += '''<h2>Organize a long row</h2>
+<p>Put a Plate 4P immediately before the first module of your drum section. Double-click the plate and name it Drums. Put another plate before the bass voice and name it Bass.</p>
+<p>Right-click Drums and choose Select row. Rack selects the Drums plate and the modules to its right, stopping just before Bass. Without another plate on that row, the selection continues to the end of the row.</p>
+<p>Open Jump to and choose Bass to move the viewport to the second section. Give each plate a distinct accent to help you spot the sections when zoomed out.</p>'''
+        if chapter.get('docking'):
+            details += f'<h2>Docking</h2><p>{escape(chapter["docking"])}</p>'
+            details += '''<h2>Recall a second look</h2>
+<p>Store a look on pad 1 of Scenes. Change a learned video control, press STORE on Scenes and choose the first pad on the expander. Recall the two pads in turn and watch the control return to its saved values.</p>
+<p>Scenes keeps the settings by pad number. Removing an expander leaves those settings in the patch. Rearranging expanders changes which numbered scenes their pads recall.</p>'''
         if chapter['exercise']:
             details += '<h2>Try it in Rack</h2><p>' + escape(chapter['exercise']) + '</p>'
         body = f"""

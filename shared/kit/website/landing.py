@@ -34,7 +34,10 @@ def site_tokens(products, combined):
     video_slugs = video_module_slugs()
     if not video_slugs or not video_slugs.issubset({m["slug"] for m in manifest["modules"]}):
         raise ValueError("Video modules do not match the combined manifest")
+    link_count = len(json.loads((ROOT.parent / "link/plugin.json").read_text("utf-8"))["modules"])
     tokens = {
+        "LINK_MODULE_COUNT": str(link_count),
+        "AUDIO_MODULE_COUNT": str(len(manifest["modules"]) - len(video_slugs) - link_count),
         "REPO_URL": html.escape(products["repoUrl"]),
         "VIDEO_MODULE_COUNT": str(len(video_slugs)),
         "MODULE_COUNT": str(len(manifest["modules"])),

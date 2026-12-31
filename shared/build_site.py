@@ -23,7 +23,7 @@ def render_index(products: dict, combined=False) -> str:
         "image": "assets/share.jpg",
         "alt": "Signal Cult artwork from the landing page",
     }
-    navigation = ('<a href="@@HOME_URL@@video-synthesis/">Video</a><a href="@@HOME_URL@@specifications/">Specs</a><a href="#patches">Performances</a>'
+    navigation = ('<a href="@@HOME_URL@@modules/">Modules</a><a href="@@HOME_URL@@video-synthesis/">Video</a><a href="@@HOME_URL@@specifications/">Specs</a><a href="#patches">Performances</a>'
                   '<a target="_blank" rel="noopener noreferrer" href="@@REPO_URL@@">GitHub @@ICON:open_in_new@@</a>')
     return landing.render((ROOT / "index.in.html").read_text("utf-8"), products,
                           metadata=metadata, navigation=navigation, combined=combined)
@@ -39,10 +39,27 @@ def write_guides(root: Path, products: dict) -> None:
     shell = (ROOT / "guide.in.html").read_text("utf-8")
     for route, (title, description) in pages.items():
         content = (ROOT / f"{route}.in.html").read_text("utf-8")
+        if route == "specifications":
+            manifest = json.loads((ROOT.parent / "plugin.json").read_bytes())
+            application = {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": products["brand"],
+                "softwareVersion": manifest["version"],
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": ["Windows x64", "macOS Intel", "macOS Apple Silicon", "Linux x64"],
+                "softwareRequirements": "VCV Rack 2",
+                "description": "Modular sound and video synthesis for VCV Rack 2 with native RGBA frames, analog voltage scans and offline rendering up to 4K UHD.",
+                "isAccessibleForFree": True,
+                "license": "https://spdx.org/licenses/" + manifest["license"] + ".html",
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            }
+            content += '<script type="application/ld+json">' + json.dumps(application).replace("<", r"\u003c") + '</script>'
         metadata = dict(title=f"{title} · Signal Cult", description=description,
                         path=route + "/", image="assets/share.jpg", alt="Signal Cult")
         page = landing.render(shell.replace("@@CONTENT@@", content), products,
                               metadata=metadata, navigation=(
+                                  '<a href="@@HOME_URL@@modules/">Modules</a>'
                                   '<a href="@@HOME_URL@@video-synthesis/">Video</a>'
                                   '<a href="@@HOME_URL@@specifications/">Specs</a>'
                                   '<a href="@@HOME_URL@@#combined">Download</a>'))

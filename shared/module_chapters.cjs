@@ -22,6 +22,9 @@ function chapter(id) {
     image: image?.getAttribute('src'),
     lead: (article.querySelector('p.lead') || article.querySelector('p'))?.textContent.trim(),
     exercise: plain(p.tryIt),
+    docking: id === 'ScenesPlus' || id === 'ScenesPlus16'
+      ? Array.from(article.querySelectorAll('h2')).find(h=>h.textContent==='Docking')
+          ?.nextElementSibling?.textContent : null,
     points: (p.points || []).map((point,i) => {
       const offset = typeof point[2] === 'number' && typeof point[3] === 'number' ? 4 : 2
       return [point[offset], plain(point[offset+1]), p.pointIds?.[i] ?? i+1]
