@@ -40,7 +40,7 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn('.html', (self.site/'sitemap.txt').read_text())
         self.assertIn('location.search', (self.site/'audio/drift.html').read_text())
         rules = (self.job/'module-shortcuts.caddy').read_text()
-        self.assertIn('redir /audio/drift.html "' + pages.PUBLIC_HOME + 'audio/drift/{?query}#all" 302', rules)
+        self.assertIn('redir /audio/drift.html "' + pages.PUBLIC_HOME + 'audio/drift/{sc_module_qmark}{query}#all" 302', rules)
         self.assertFalse((self.site/'module-shortcuts.caddy').exists())
         with pages.serving(self.job) as origin:
             conn = http.client.HTTPConnection(origin.split('//')[1],timeout=5)

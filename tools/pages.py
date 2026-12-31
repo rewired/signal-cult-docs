@@ -163,11 +163,13 @@ def shortcut_html(target):
 
 def caddy_shortcuts(manifest):
     """Import inside the main site's Caddy block, outside the static Pages payload."""
-    lines = ['# Generated module links. Import inside the main site block.']
+    # Caddy 2.8 silently drops the newer prefixed-query placeholder.
+    lines = ['# Generated module links. Import inside the main site block.',
+             'map {query} {sc_module_qmark} {', '    ~.+ "?"', '    default ""', '}']
     for name, entry in sorted(manifest.items()):
         if 'redirect' in entry:
             folder, chapter = entry['redirect'].split('#')
-            lines.append(f'redir /{name} "{PUBLIC_HOME.rstrip("/")}{folder}{{?query}}#{chapter}" 302')
+            lines.append(f'redir /{name} "{PUBLIC_HOME.rstrip("/")}{folder}{{sc_module_qmark}}{{query}}#{chapter}" 302')
     return '\n'.join(lines) + '\n'
 
 
