@@ -27,7 +27,7 @@
     },
     "video": {
       "id": "video",
-      "coverText": "Build a video synthesizer with geometry, feedback and custom shaders. Turn moving images into notes.",
+      "coverText": "Patch full-color digital video or filter brightness as analog Rack voltages. Turn moving images into notes.",
       "name": "Video",
       "fullName": "Signal Cult Video",
       "slug": "SignalCult",

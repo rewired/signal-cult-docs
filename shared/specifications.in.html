@@ -1,8 +1,19 @@
-<div class="label"><i></i> Signal Cult / Rack 2 / v@@RACK_VERSION@@</div>
+<div class="label"><i></i> Signal Cult / Rack 2 / v@@RACK_VERSION@@ · development preview</div>
 <h1>Technical<br><span>specifications</span></h1>
 <p class="intro">@@MODULE_COUNT@@ modules in this build, including @@VIDEO_MODULE_COUNT@@ Video modules. Audio, Video and Link install together. The count includes expanders and blank panels.</p>
 <section class="spec">
-<h2>Live video</h2>
+<h2>Digital and analog video</h2>
+<dl>
+<dt>Digital · native video</dt><dd>With Auto selected, a direct connection between compatible video ports preserves the native picture or channel data. The <a href="@@VIDEO_SITE@@#FormatMaster">Digital video cables</a> option changes cable markings only.</dd>
+<dt>Analog · Rack voltage scan</dt><dd>IMAGE, MASK and CHANNEL outputs also supply a repeating scan to ordinary Rack modules. A processor in the cable interrupts the native connection even at unity gain. The receiver reconstructs a scalar picture from the processed voltages. Render DIST and VEC to an image first.</dd>
+<dt>Brightness</dt><dd>−5 V is black, 0 V is middle gray and +5 V is white. IMAGE converts color to brightness weighted by opacity. One scan cannot preserve separate color and alpha channels.</dd>
+<dt>Distributed · 192 × 108</dt><dd>Default 16-channel scan. Each sample covers a 4 × 4 block. Channel 1 holds the average and the other 15 channels encode local differences. Auto assumes Distributed on an ordinary 16-channel cable.</dd>
+<dt>RAW 16 · 192 × 108</dt><dd>Each channel carries one pixel of the block. Select RAW 16 at both ends. Try it for wavefolding and clipping.</dd>
+<dt>Mono 48 · 48 × 27</dt><dd>One voltage per block. Select Mono 48 at the receiver for a monophonic scan. Auto interprets a single channel as a waveform.</dd>
+<dt>Scan timing</dt><dd>1,296 Rack samples per scan, or 37.04 scans per second at 48 kHz. A scan can repeat the same frame. Allow one sample of extra delay per additional cable plus processor latency. <a href="@@VIDEO_SITE@@#analog-video">Open the scan calculator and scope examples →</a></dd>
+</dl></section>
+<section class="spec">
+<h2>Live digital video</h2>
 <dl>
 <dt>Real-time canvas</dt><dd>Up to 4K UHD (3840 × 2160) in real time, depending on hardware, patch complexity and selected frame rate. The Rack window size does not set the canvas size.</dd>
 <dt>Project formats</dt><dd>16:9, 9:16, 4:3, 3:2, 1:1 and 21:9 presets. Free size accepts 1–4096 pixels per dimension. Portrait UHD is 2160 × 3840.</dd>
@@ -13,7 +24,7 @@
 <section class="spec">
 <h2>Offline rendering</h2>
 <dl>
-<dt>Take workflow</dt><dd>Choose the take rate before recording. <a href="@@VIDEO_SITE@@#Recorder">Recorder</a> captures the performance for offline rendering. Render the same take at 1080p or 4K UHD, independently of preview speed.</dd>
+<dt>Take workflow</dt><dd>Choose the take rate before recording. <a href="@@VIDEO_SITE@@#Recorder">Recorder</a> captures the performance for offline rendering. Render the same take at 1080p or 4K UHD, independently of preview speed. A 4K export scales the analog raster without adding source detail. Recorder captures incoming voltages and starting scan phase, so the recorded external processing is fixed.</dd>
 <dt>Lossless</dt><dd>MKV · FFV1, with or without alpha. 10- or 12-bit input.</dd>
 <dt>Editing</dt><dd>MOV · ProRes 422 HQ or ProRes 4444 with alpha. Both use 10-bit input.</dd>
 <dt>Delivery</dt><dd>MP4 · HEVC on CPU (10 or 12 bits) or compatible NVIDIA NVENC hardware (10 bits). WebM · VP9, including an 8-bit alpha mode.</dd>

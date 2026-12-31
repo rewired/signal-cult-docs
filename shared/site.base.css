@@ -38,3 +38,17 @@ footer .brand-links a:first-child{margin-right:auto;color:var(--white);font-weig
  .studies{gap:42px}
  .copy .facts{max-width:35ch}
 }
+
+.signal-paths{border-top:1px solid var(--line);margin-top:48px;padding-block:48px}
+.signal-paths h2{font-size:clamp(32px,4vw,60px);margin:18px 0}
+.signal-paths p{max-width:65ch;line-height:1.65;font-size:clamp(16px,1.3vw,20px)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 6vw;margin-top:36px}
+.paths article{border-top:2px solid #e548d0;padding-top:24px}
+.paths article+article{border-color:#f3374b}
+.paths h3{font-size:clamp(24px,2.4vw,40px)}
+.wire{font:clamp(14px,1.15vw,18px)/1.6 var(--sc-font-mono);color:#ff95e7;margin:16px 0}
+.paths article+article .wire{color:#ff8796}
+.paths a{display:inline-block;margin-top:16px;color:#ff8796;text-decoration:underline;text-underline-offset:4px}
+.paths+p{margin-top:36px}
+.guide .signal-paths{padding-bottom:0}
+@media(max-width:760px){.paths{grid-template-columns:1fr}}
