@@ -94,7 +94,7 @@ def render(template, products, *, metadata, navigation, combined=False, home=Fal
     tokens.update(
         TITLE=html.escape(metadata["title"]),
         DESCRIPTION=html.escape(metadata["description"]),
-        CANONICAL=html.escape(base),
+        CANONICAL=html.escape(base + metadata.get("path", "")),
         PREVIEW=html.escape(base + metadata["image"]),
         PREVIEW_ALT=html.escape(metadata["alt"]),
         LOGO_HREF="#main" if home else "./",

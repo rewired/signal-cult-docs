@@ -1,0 +1,39 @@
+<div class="label"><i></i> Signal Cult / Rack 2 / v@@RACK_VERSION@@</div>
+<h1>Technical<br><span>specifications</span></h1>
+<p class="intro">@@MODULE_COUNT@@ modules in this build, including @@VIDEO_MODULE_COUNT@@ Video modules. Audio, Video and Link install together. The count includes expanders and blank panels.</p>
+<section class="spec">
+<h2>Live video</h2>
+<dl>
+<dt>Real-time canvas</dt><dd>Up to 4K UHD (3840 × 2160) in real time, depending on hardware, patch complexity and selected frame rate. The Rack window size does not set the canvas size.</dd>
+<dt>Project formats</dt><dd>16:9, 9:16, 4:3, 3:2, 1:1 and 21:9 presets. Free size accepts 1–4096 pixels per dimension. Portrait UHD is 2160 × 3840.</dd>
+<dt>Frame rates</dt><dd>12, 15, 23.976, 24, 25, 29.97, 30, 50, 59.94 and 60 fps. Preview and take rates are independent. These are selectable targets. A demanding patch may run below its preview target.</dd>
+<dt>Preview load</dt><dd>Right-click <a href="@@VIDEO_SITE@@#FormatMaster">Format Master</a> to halve both live dimensions. This changes live feedback and Luma Probe sampling. The selected export resolution stays the same.</dd>
+<dt>Live video I/O</dt><dd><a href="@@VIDEO_SITE@@#VideoSend">Video Send</a> and <a href="@@VIDEO_SITE@@#VideoReceive">Video Receive</a> use Spout on Windows, Syphon on macOS and PipeWire on Linux.</dd>
+</dl></section>
+<section class="spec">
+<h2>Offline rendering</h2>
+<dl>
+<dt>Take workflow</dt><dd>Choose the take rate before recording. <a href="@@VIDEO_SITE@@#Recorder">Recorder</a> captures the performance for offline rendering. Render the same take at 1080p or 4K UHD, independently of preview speed.</dd>
+<dt>Lossless</dt><dd>MKV · FFV1, with or without alpha. 10- or 12-bit input.</dd>
+<dt>Editing</dt><dd>MOV · ProRes 422 HQ or ProRes 4444 with alpha. Both use 10-bit input.</dd>
+<dt>Delivery</dt><dd>MP4 · HEVC on CPU (10 or 12 bits) or compatible NVIDIA NVENC hardware (10 bits). WebM · VP9, including an 8-bit alpha mode.</dd>
+</dl></section>
+<section class="spec">
+<h2>Video synthesis</h2>
+<dl>
+<dt>Signal types</dt><dd>IMAGE carries a picture, MASK selects areas, CHANNEL carries a single component, DIST carries a signed distance field and VEC carries vector geometry and attributes.</dd>
+<dt>Geometry and color</dt><dd>2D and 3D distance fields, Boolean operations, SVG, vector arrays, animated GLB meshes, RGBA split and join, curves, color ramps and grading.</dd>
+<dt>Analog simulation</dt><dd><a href="@@VIDEO_SITE@@#Composite">Composite</a> simulates PAL and NTSC chroma delay and interference. <a href="@@VIDEO_SITE@@#CrtSim">CRT SIM</a> models phosphor masks and signal damage with 26 factory looks.</dd>
+<dt>Memory</dt><dd>Frame feedback with rotation, decay, mask and insert. Bucket Rot uses a 64-stage clocked packet delay.</dd>
+<dt>Programmable shaders</dt><dd><a href="@@VIDEO_SITE@@#ShaderRite">Shader Rite</a> supports Shadertoy-compatible GLSL, four feedback buffers, four video channels, eight CV controls, live file reload and stereo GPU sound.</dd>
+</dl></section>
+<section class="spec">
+<h2>Sound and control</h2>
+<dl>
+<dt>Composition</dt><dd><a href="@@AUDIO_SITE@@drift/">Drift</a> sequences eight tracks. Score plays chords. Filter Rite offers 81 models. Scenes stores and recalls Video control settings.</dd>
+<dt>Image to sound</dt><dd><a href="@@VIDEO_SITE@@#LumaProbe">Luma Probe</a> reads brightness as CV, audio or pixels. <a href="@@AUDIO_SITE@@particles/#imprint">Imprint</a> derives triggers, pitch, velocity, pan, density and audio from luminance.</dd>
+<dt>Sound to image</dt><dd>Patch audio and CV into Luma Drive for grayscale video. Shader Rite Audio supplies stereo waveforms, FFT, peak, RMS, clock and gates to shaders.</dd>
+<dt>Network</dt><dd><a href="@@LINK_SITE@@">Link</a> carries CV, pitch, gates and triggers over LAN with up to 16 voices per Send input. Optional Ableton Link sync shares tempo and transport. Live video uses the separate video I/O modules.</dd>
+<dt>Installation</dt><dd>VCV Rack 2 on Windows x64, Linux x64, macOS Intel or Apple Silicon. Free and open source under GPL-3.0-or-later. <a href="@@PATCHPORT_SITE@@">Patchport</a> is a separate, optional Windows VST3 host.</dd>
+</dl></section>
+<div class="actions"><a href="@@HOME_URL@@video-synthesis/">Video gallery →</a><a href="@@HOME_URL@@">Manuals and downloads →</a></div>

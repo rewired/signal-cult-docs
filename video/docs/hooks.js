@@ -755,9 +755,11 @@ function moduleCard(id){
 }
 function home(){
 view.innerHTML=`<div class="eyebrow">Signal Cult Video · VCV Rack 2</div>
-<h1>Create music videos inside VCV Rack.</h1>
-<p class="lead">Build a picture with virtual synthesizer modules. Connect a drum hit to a camera or use a melody to change colors. One Rack patch can generate both the music and the moving image.</p>
-<p>See it in your browser. Open the fractal tutorial, select a scene and scrub through the footage to see how each kick moves the camera. The video contains flashing images.</p>
+<h1>Build your own video synthesizer.</h1>
+<p class="lead">Draw a shape, rotate it and feed the picture back into itself. A single moving edge leaves a spiral of light. Change the decay to decide how long the spiral remembers each turn.</p>
+<p>Try <a href="#DistanceField3D">3D distance fields</a>, <a href="#Composite">PAL and NTSC simulation</a> or <a href="#ShaderRite">custom GLSL</a>. Work in real time up to 4K UHD, depending on hardware and patch complexity. <a href="#Recorder">Render a take offline</a> at 1080p or 4K UHD.</p>
+<p><a href="https://docs.signal-cult.works/video-synthesis/">Video synthesis gallery</a> · <a href="https://docs.signal-cult.works/specifications/">Technical specifications</a></p>
+<p>Want to play the camera with a kick drum? Scrub through the fractal tutorial to see each beat move the camera. Contains flashing images.</p>
 <div class="begin"><a href="#labyrinth">Explore the fractal video →</a><a href="#rings">First Rack patch →</a></div>
 @@COMBINED_INSTALL@@
 <div class="note"><h3>macOS · Apple Software Renderer</h3><p>When Rack uses Apple’s software renderer, Signal Cult uses a temporary workaround to reduce shader compilation delays. The first picture may still take time to appear. Hardware-accelerated rendering is unaffected.</p></div>

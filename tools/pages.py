@@ -212,7 +212,7 @@ def assemble(job, *, activate=True):
                 for url, local in mapping.items():
                     text = text.replace(url, local)
                 text = text.replace(LEGACY_HOME, prefix).replace(PUBLIC_HOME, prefix)
-                if rel == 'index.html':
+                if rel in ('index.html', 'video-synthesis/index.html', 'specifications/index.html'):
                     for attribute in ('rel="canonical" href', 'property="og:url" content', 'property="og:image" content'):
                         text = text.replace(attribute + '="' + prefix, attribute + '="' + PUBLIC_HOME)
                 if rel == 'audio/index.html':

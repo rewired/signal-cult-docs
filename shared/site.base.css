@@ -4,3 +4,37 @@ footer .brand-links a:first-child{margin-right:auto;color:var(--white);font-weig
 @media(max-width:760px){
  footer .brand-links{margin-top:0;padding-top:12px;flex-direction:column;align-items:flex-start;gap:0}
 }
+
+/* Product introduction, gallery and technical reference */
+.copy .facts{max-width:42ch}
+.exchange,.formats,.studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,86px)}
+.exchange,.formats,.routes,.spec{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,82px)}
+.exchange h2,.guide h2{font-size:clamp(32px,3.8vw,60px);margin:18px 0}
+.exchange p,.guide p,.guide dd{line-height:1.65;font-size:clamp(16px,1.3vw,20px);max-width:64ch}
+.exchange p+p,.routes p+p{margin-top:20px}
+.exchange a,.guide a:not(.primary),.copy .facts a{color:#ff8796;text-decoration:underline;text-underline-offset:4px}
+.exchange a[href*="audio"]{color:var(--sc-audio)}
+.guide a:hover,.exchange a:hover,.copy .facts a:hover{color:white}
+.guide{padding-block:clamp(44px,6vw,104px)}
+.guide h1{white-space:normal;font-size:clamp(30px,10vw,112px);line-height:1;margin:24px 0}
+.guide .intro{font-size:clamp(18px,1.65vw,25px);max-width:58ch}
+.guide .actions{flex-wrap:wrap}
+.formats,.routes,.spec:first-of-type{margin-top:64px}
+.formats h2,.studies h3{font-size:clamp(26px,2.4vw,40px)}
+.studies{margin-top:32px}
+.studies video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.studies h3{margin:22px 0 12px}
+.studies article>a{display:inline-block;margin-top:14px}
+.routes strong,.spec dt{color:var(--white)}
+.spec{display:grid;grid-template-columns:1fr 2fr;gap:4vw}
+.spec h2{margin:0;font-size:clamp(30px,3vw,48px)}
+.spec dl{margin:0}
+.spec dt{font:22px var(--sc-font-display)}
+.spec dd{margin:6px 0 0;color:#ccced4}
+.spec dd+dt{margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+@media(max-width:760px){
+ .exchange,.formats,.studies,.spec{grid-template-columns:1fr}
+ .guide .actions{gap:18px}
+ .studies{gap:42px}
+ .copy .facts{max-width:35ch}
+}
