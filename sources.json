@@ -1,13 +1,13 @@
 {
-  "base": "0635a30770b92715858652d52ff4d3b50a5f6bcb",
+  "base": "9b94a54a0c3cd79eafece6973a6c878d30f9e9db",
   "sources": {
     "rack": {
       "repository": "rewired/signal-cult-rack-plugin",
-      "revision": "f52c15b634fc6d07b2867ae537f963805c4fb0b1"
+      "revision": "df6d2ab44212625f94c49be177a064315b93b9f9"
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
-      "revision": "10e13ae736ee2e4be2ddab6f4fe79f339a688cc4"
+      "revision": "f087c63734709447635c521eae341908876733a5"
     },
     "patchport": {
       "repository": "rewired/signal-cult-patchport",
