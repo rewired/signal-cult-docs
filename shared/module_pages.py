@@ -22,6 +22,8 @@ def read(path):
 def catalog(products):
     modules = {}
     paths = set()
+    # Imprint belongs to Video but shares the Particles manual under Audio.
+    video = landing.video_module_slugs()
     for package in ('plugin.json', 'patchport/plugin.json'):
         for item in read(PROJECT / package)['modules']:
             slug = item['slug']
@@ -32,7 +34,7 @@ def catalog(products):
                 route = url[len(products['homeUrl']):]
             else:
                 route = 'patchport/#' + PATCHPORT[slug]
-            product = route.partition('/')[0]
+            product = 'video' if slug in video else route.partition('/')[0]
             key = re.sub(r'([a-z0-9])([A-Z])', r'\1-\2', slug).lower()
             path = f'modules/{key}/'
             if (slug in modules or path in paths or not re.fullmatch('[a-z0-9-]+', key)
@@ -74,7 +76,8 @@ def build():
         route = escape(item['route'])
         folder = urlsplit(route).path
         image = chapter['image']
-        asset = PROJECT / product / '_site' / folder.partition('/')[2] / image
+        owner, _, subfolder = folder.partition('/')
+        asset = PROJECT / owner / '_site' / subfolder / image
         if not image.startswith('assets/') or not asset.is_file():
             raise ValueError(f'Missing panel for {slug}: {image}')
         description = item['description'].rstrip('.') + '.'

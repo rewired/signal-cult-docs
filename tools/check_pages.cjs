@@ -29,6 +29,30 @@ async function crawl() {
   }
 }
 
+async function moduleChecks(browser) {
+  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}})
+  const paths = Object.keys(manifest).filter(name=>/^modules\/[^/]+\/index\.html$/.test(name))
+  assert(paths.length, 'Missing module pages')
+  await page.goto(base+'modules/')
+  const entries = await page.locator('.reference li a').evaluateAll(nodes=>nodes.map(a=>a.href))
+  assert.deepEqual(entries.sort(),paths.map(path=>base+path.replace(/index.html$/,'')).sort())
+  const sitemap = new Set((await (await page.request.get(base+'sitemap.txt')).text()).trim().split('\n'))
+  for (const url of entries) {
+    await page.goto(url, {waitUntil:'domcontentloaded'})
+    const canonical = publicHome + url.slice(base.length)
+    assert(sitemap.has(canonical), url)
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), canonical)
+    assert.equal(await page.locator('h1').count(),1,url)
+    await page.locator('aside img').evaluate(img=>img.decode())
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1),url)
+    const target = await page.locator('aside a').first().evaluate(a=>a.href)
+    assert(target.startsWith(base) && new URL(target).hash, target)
+    assert(Object.hasOwn(manifest,new URL(target).pathname.slice(prefix.length)+'index.html'),target)
+  }
+  await page.close()
+  console.log('PASS static module pages, panels and canonical URLs without JavaScript: '+paths.length)
+}
+
 async function browserChecks(browser, width) {
   const page = await browser.newPage({viewport:{width,height:940}, serviceWorkers:'block'})
   const errors = []
@@ -126,6 +150,7 @@ async function browserChecks(browser, width) {
   console.log('PASS HTTP, MIME and SHA-256 for '+Object.keys(manifest).length+' files')
   const browser = await chromium.launch({executablePath:process.env.BROWSER_EXE})
   try {
+    await moduleChecks(browser)
     for (const width of [390,1440]) await browserChecks(browser,width)
   } finally { await browser.close() }
 })().catch(err=>{console.error(err);process.exitCode=1})

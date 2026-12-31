@@ -22,12 +22,16 @@ def stylesheet():
     return tokens + "\n\n" + source('base.css') + "\n"
 
 
+def video_module_slugs():
+    video = json.loads((ROOT.parent / "video/plugin.json").read_text("utf-8"))
+    particles = json.loads((ROOT.parent / "particles/rack.json").read_text("utf-8"))
+    return {"Plate8P" if m["slug"] == "Plate" else m["slug"] for m in video["modules"] + particles["video"]}
+
+
 def site_tokens(products, combined):
     p = products["products"]
     manifest = json.loads((ROOT.parent / "plugin.json").read_text("utf-8"))
-    video = json.loads((ROOT.parent / "video/plugin.json").read_text("utf-8"))
-    particles = json.loads((ROOT.parent / "particles/rack.json").read_text("utf-8"))
-    video_slugs = {"Plate8P" if m["slug"] == "Plate" else m["slug"] for m in video["modules"] + particles["video"]}
+    video_slugs = video_module_slugs()
     if not video_slugs or not video_slugs.issubset({m["slug"] for m in manifest["modules"]}):
         raise ValueError("Video modules do not match the combined manifest")
     tokens = {
