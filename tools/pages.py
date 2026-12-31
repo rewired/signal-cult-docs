@@ -212,7 +212,7 @@ def assemble(job, *, activate=True):
                 for url, local in mapping.items():
                     text = text.replace(url, local)
                 text = text.replace(LEGACY_HOME, prefix).replace(PUBLIC_HOME, prefix)
-                if rel in ('index.html', 'video-synthesis/index.html', 'specifications/index.html'):
+                if rel in ('index.html', 'video-synthesis/index.html', 'specifications/index.html', 'video/index.html'):
                     for attribute in ('rel="canonical" href', 'property="og:url" content', 'property="og:image" content'):
                         text = text.replace(attribute + '="' + prefix, attribute + '="' + PUBLIC_HOME)
                 if rel == 'audio/index.html':
@@ -230,6 +230,12 @@ def assemble(job, *, activate=True):
     for route in ['', 'audio', 'audio/plate', *MANUALS]:
         if not (site/route/'index.html').is_file():
             sys.exit('Missing index: ' + route)
+    # List complete HTML documents only. Chapter fragments share their manual URL.
+    urls = [PUBLIC_HOME + path.relative_to(site).as_posix().removesuffix("index.html")
+            for path in sorted(site.rglob("index.html"))
+            if path != site/"audio/plate/index.html" and path != site/"patchport/download/index.html"]
+    (site/"sitemap.txt").write_bytes(("\n".join(urls) + "\n").encode())
+    (site/"robots.txt").write_bytes(f"User-agent: *\nAllow: /\nSitemap: {PUBLIC_HOME}sitemap.txt\n".encode())
     save(job/'manifest.json', inventory(site))
     if activate:
         (job/'current.tmp').write_text(job.name)

@@ -237,6 +237,9 @@ def render_manual(
     if cfg.get("product") in ("audio", "video", "link"):
         content["COMBINED_INSTALL"] = (KIT_DOCS / "install.html").read_text("utf-8").strip()
 
+    if cfg.get("introductionFile"):
+        content["INTRODUCTION"] = (config_dir / cfg["introductionFile"]).read_text("utf-8").strip()
+
     def expand(text):
         def replace(m):
             key = m.group(1)
@@ -372,6 +375,9 @@ def render_manual(
     }
 
     tokens = {
+        "INTRODUCTION": "" if offline else content.get("INTRODUCTION", ""),
+        "CANONICAL": (f'<link rel="canonical" href="{html.escape(prod["siteUrl"])}">'
+                      if not offline and cfg.get("introductionFile") else ""),
         "TITLE": html.escape(cfg.get("title") or f"{prod['fullName']} · Visual manual"),
         "DESCRIPTION": html.escape(cfg.get("description") or prod.get("summary", "")),
         "WEB_STYLES": web_assets.web_styles(),
