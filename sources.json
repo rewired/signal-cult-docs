@@ -1,9 +1,9 @@
 {
-  "base": "6006e09ba5c3aa8286265e947bc75431240da2a2",
+  "base": "0635a30770b92715858652d52ff4d3b50a5f6bcb",
   "sources": {
     "rack": {
       "repository": "rewired/signal-cult-rack-plugin",
-      "revision": "7845a726b375c8621388ee0906a7792a7fe146a8"
+      "revision": "cf361c00ed7e00fb514a152b710154429c5bd6c0"
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
