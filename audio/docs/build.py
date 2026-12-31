@@ -66,6 +66,7 @@ if site:
         root / 'docs/nixie/media/Nixie-dark.webp',
         root / 'docs/hot-cathode/media/HotCathode-dark.webp',
         root / 'docs/rotor/media/Rotor-dark.png',
+        root / 'docs/rotor/media/Gearbox-dark.png',
         root / 'docs/nixie/media/NixieOverdrive-dark.webp',
         *(root.parent / f'particles/docs/captures/{name}-dark.png'
           for name in ('Imprint', 'Dust', 'Decay', 'Corrupt')),
@@ -104,6 +105,13 @@ def sha256(path):
     return digest.hexdigest()
 
 
+if not site:
+    for name in manual_names.values():
+        page = (root / f'{name}.html').read_bytes()
+        for other in manual_names.values():
+            if name != other and f'href="{other}.html#'.encode() not in page:
+                raise ValueError(f'Missing offline link to {other} in {name}')
+
 if not site and not args.manuals_only:
     sys.path.insert(0, str(kit / 'docs'))
     from reproducible_zip import ReleaseZip
@@ -118,7 +126,7 @@ if not site and not args.manuals_only:
         stage = Path(folder)
         archive = stage / f'{prefix}-Patches.zip'
         with ReleaseZip(archive, compresslevel=2) as z:
-            for path in [*patches, examples / 'README.md']:
+            for path in [*patches, examples / 'README.md', *sorted(examples.glob('*/Guide.md')), examples / 'rotor/Iron Return.wav']:
                 z.write(path, path.relative_to(examples))
             for path in [root / 'LICENSE', root / 'NOTICES.md', *sorted((root / 'licenses').glob('*.txt'), key=Path.as_posix)]:
                 z.write(path, path.relative_to(root))
@@ -126,6 +134,7 @@ if not site and not args.manuals_only:
             z.write(root / 'docs' / 'START HERE.txt', 'START HERE.txt')
             z.write(kit / 'docs' / 'signal cult.vcvm', 'signal cult.vcvm')
             z.write(kit / 'docs' / 'classic' / 'signal cult.vcvm', 'classic/signal cult.vcvm')
+            z.write(root / 'FilterRite.html', 'FilterCult.html')
             for name in manuals:
                 z.write(root / f'{name}.html', f'{name}.html')
 
