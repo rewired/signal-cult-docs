@@ -129,7 +129,7 @@ if not site and not args.manuals_only:
         stage = Path(folder)
         archive = stage / f'{prefix}-Patches.zip'
         with ReleaseZip(archive, compresslevel=2) as z:
-            for path in [*patches, examples / 'README.md', *sorted(examples.glob('*/Guide.md')), examples / 'rotor/Iron Return.wav']:
+            for path in [*patches, examples / 'README.md', *sorted(examples.glob('*/Guide.md')), examples / 'drums/README.md', examples / 'analog/README.md', examples / 'rotor/Iron Return.wav']:
                 z.write(path, path.relative_to(examples))
             for path in [root / 'LICENSE', root / 'NOTICES.md', *sorted((root / 'licenses').glob('*.txt'), key=Path.as_posix)]:
                 z.write(path, path.relative_to(root))

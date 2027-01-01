@@ -286,6 +286,32 @@ float mainCV(int ch) {
    <h2>Try it in Rack</h2><p>Dock the module, press STORE on Scenes and choose a pad here. ${large?'Send a polyphonic gate cable to PADS and give channel 1 a trigger. It plays the first pad on this panel.':'Switch between this pad and pad 1. Drift would hear the same scene number for pads 1 and 9.'}</p>`
   return
  }
+ const examples={
+  "AS-01": [
+    "Petal Voice - AS-01",
+    "Turn X and Y voltages into a glowing trace. Z controls the intensity.",
+    "Press RUN and watch the grid change at Shift+5. Toggle Skip Off to let the grid disappear once per cycle. Raise Decay to leave a longer trail."
+  ],
+  "VectorMotion": [
+    "Petal Voice - Vector Motion",
+    "Move the anchor points of a vector path before you draw or play it.",
+    "Press RUN and watch the six petals bend on the XY scope. Reduce Jitter to zero and raise Orbit to isolate the circular motion. Listen for changes as Scan follows the curve."
+  ],
+  "SdfToVec": [
+    "Five Islands - Morph All",
+    "Extract vector outlines from a signed distance field.",
+    "Press RUN. In Morph All, Mix sweeps through the five outlines. Select Pick A and turn ID A to hear individual shapes. Switch back to Morph All to reconnect the sweep."
+  ]
+}
+ if(Object.hasOwn(examples,k)){
+  const [file,lead,exercise]=examples[k],m=streams[k]
+  document.title=m.name+' · Signal Cult Video'
+  view.innerHTML=`<div class="eyebrow">${chapterHeading(keys.indexOf(k))}</div><h1>${m.name}</h1>
+   <p class="lead">${lead}</p><template data-panel></template>
+   <h2>Try it in Rack</h2><button class="cta" onclick="download('${k}')">${file} ↓</button>
+   <p>Start at low volume and choose a device in Audio 2. ${exercise}</p>${libraryLinks(m.patch)}`
+  return
+ }
  if(k==='Scan'){
   const m=streams[k]
   document.title='Scan · Signal Cult Video'
@@ -450,6 +476,9 @@ float mainCV(int ch) {
 }
 function download(k){
  if(k==='Scan')SCManual.download('VEC and DIST - Scan.vcv',streams.Scan.patch)
+ else if(k==='AS-01')SCManual.download('Petal Voice - AS-01.vcv',streams[k].patch)
+ else if(k==='VectorMotion')SCManual.download('Petal Voice - Vector Motion.vcv',streams[k].patch)
+ else if(k==='SdfToVec')SCManual.download('Five Islands - Morph All.vcv',streams[k].patch)
  else if(k==='DrumKit')SCManual.download('Drum Visuals-Audio.vcv',Uint8Array.from(atob(scope.archive),c=>c.charCodeAt(0)))
  else SCManual.download('Signal Cult - '+db[k].name+'.vcv',db[k].patch)
 }

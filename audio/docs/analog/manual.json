@@ -4,15 +4,30 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
-    "revenant": {
-      "site": "../revenant/#revenant",
-      "offline": "Revenant.html#revenant",
-      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    "rotor": {
+      "site": "../rotor/#rotor",
+      "offline": "rotor.html#rotor",
+      "versioned": "SignalCultAudio-{version}-rotor-Manual.html#rotor"
     },
-    "tape": {
-      "site": "../tape/#tape",
-      "offline": "Tape.html#tape",
-      "versioned": "SignalCultAudio-{version}-Tape-Manual.html#tape"
+    "hotcathode": {
+      "site": "../hot-cathode/#hot-cathode",
+      "offline": "Hot Cathode.html#hot-cathode",
+      "versioned": "SignalCultAudio-{version}-HotCathode-Manual.html#hot-cathode"
+    },
+    "nixie": {
+      "site": "../nixie/#nixie",
+      "offline": "Cold Cathode.html#nixie",
+      "versioned": "SignalCultAudio-{version}-ColdCathode-Manual.html#nixie"
+    },
+    "tension": {
+      "site": "../tension/#tension",
+      "offline": "Tension.html#tension",
+      "versioned": "SignalCultAudio-{version}-Tension-Manual.html#tension"
+    },
+    "ampcone": {
+      "site": "../ampcone/#amp",
+      "offline": "AmpCone.html#amp",
+      "versioned": "SignalCultAudio-{version}-AmpCone-Manual.html#amp"
     },
     "filtercult": {
       "site": "../filtercult/#tour",
@@ -24,11 +39,6 @@
       "offline": "https://docs.signal-cult.works/audio/",
       "versioned": "https://docs.signal-cult.works/audio/"
     },
-    "drift": {
-      "site": "../drift/#all",
-      "offline": "Drift.html#all",
-      "versioned": "SignalCultAudio-{version}-Drift-Manual.html#all"
-    },
     "score": {
       "site": "../score/#score",
       "offline": "Score.html#score",
@@ -39,25 +49,35 @@
       "offline": "Overchoir.html#overchoir",
       "versioned": "SignalCultAudio-{version}-Overchoir-Manual.html#overchoir"
     },
-    "ampcone": {
-      "site": "../ampcone/#amp",
-      "offline": "AmpCone.html#amp",
-      "versioned": "SignalCultAudio-{version}-AmpCone-Manual.html#amp"
+    "strange-pact": {
+      "site": "../strange-pact/#strange-pact",
+      "offline": "Strange Pact.html#strange-pact",
+      "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#strange-pact"
     },
-    "rift": {
-      "site": "../rift/#rift",
-      "offline": "Strange Pact.html#rift",
-      "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#rift"
+    "revenant": {
+      "site": "../revenant/#revenant",
+      "offline": "Revenant.html#revenant",
+      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    },
+    "tape": {
+      "site": "../tape/#tape",
+      "offline": "Tape.html#tape",
+      "versioned": "SignalCultAudio-{version}-Tape-Manual.html#tape"
     },
     "particles": {
       "site": "../particles/#imprint",
       "offline": "Particles.html#imprint",
       "versioned": "SignalCultAudio-{version}-Particles-Manual.html#imprint"
     },
-    "tension": {
-      "site": "../tension/#tension",
-      "offline": "Tension.html#tension",
-      "versioned": "SignalCultAudio-{version}-Tension-Manual.html#tension"
+    "drift": {
+      "site": "../drift/#all",
+      "offline": "Drift.html#all",
+      "versioned": "SignalCultAudio-{version}-Drift-Manual.html#all"
+    },
+    "drums": {
+      "site": "../drums/#kick",
+      "offline": "Drums.html#kick",
+      "versioned": "SignalCultAudio-{version}-Drums-Manual.html#kick"
     }
   },
   "headerLinks": [
@@ -1455,8 +1475,32 @@
   ],
   "siblingLinks": [
     {
+      "label": "rotor",
+      "href": "@@LINK:rotor@@"
+    },
+    {
+      "label": "Hot Cathode",
+      "href": "@@LINK:hotcathode@@"
+    },
+    {
+      "label": "Cold Cathode",
+      "href": "@@LINK:nixie@@"
+    },
+    {
       "label": "Tension",
       "href": "@@LINK:tension@@"
+    },
+    {
+      "label": "YouTube ↗",
+      "href": "https://www.youtube.com/@Signal-Cult"
+    },
+    {
+      "label": "Overchoir",
+      "href": "@@LINK:overchoir@@"
+    },
+    {
+      "label": "Strange Pact",
+      "href": "@@LINK:strange-pact@@"
     },
     {
       "label": "Revenant",
@@ -1467,24 +1511,24 @@
       "href": "@@LINK:tape@@"
     },
     {
+      "label": "Particles",
+      "href": "@@LINK:particles@@"
+    },
+    {
+      "label": "Drums",
+      "href": "@@LINK:drums@@"
+    },
+    {
       "label": "Score",
       "href": "@@LINK:score@@"
     },
     {
-      "label": "Overchoir",
-      "href": "@@LINK:overchoir@@"
+      "label": "FilterRite",
+      "href": "@@LINK:filtercult@@"
     },
     {
-      "label": "AMP + CONE",
+      "label": "AmpCone",
       "href": "@@LINK:ampcone@@"
-    },
-    {
-      "label": "Strange Pact",
-      "href": "@@LINK:rift@@"
-    },
-    {
-      "label": "Particles",
-      "href": "@@LINK:particles@@"
     }
   ]
 }
