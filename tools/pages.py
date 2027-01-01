@@ -107,6 +107,7 @@ MANUALS = {
     'audio/nixie': 'Cold Cathode.html',
     'audio/hot-cathode': 'Hot Cathode.html',
     'audio/rotor': 'rotor.html',
+    'audio/analog': 'Analog Suite.html',
     'audio/particles': 'Particles.html',
     'video': 'Signal Cult - Visual Manual.html', 'link': 'Signal Cult Link.html',
     'patchport': 'Patchport.html',
