@@ -3,11 +3,11 @@
   "sources": {
     "rack": {
       "repository": "rewired/signal-cult-rack-plugin",
-      "revision": "6da7de040280e83435f3f029e2d37b70f8216835"
+      "revision": "416b508461518592968c397961b4c78cb1548dc8"
     },
     "patches": {
       "repository": "rewired/signal-cult-patches",
-      "revision": "f087c63734709447635c521eae341908876733a5"
+      "revision": "4d602aa897a1fe50d578fceb00064d79e66c46b7"
     },
     "patchport": {
       "repository": "rewired/signal-cult-patchport",

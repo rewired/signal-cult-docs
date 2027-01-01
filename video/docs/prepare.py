@@ -218,7 +218,7 @@ def prepare(config, *, site, project_root):
                    ('ShaderRite',360),('ShaderRiteCV',240),('ShaderRiteAudio',180),
                    ('Scenes',300),('ScenesPlus',180),('ScenesPlus16',360),
                    ('Ascend',405),('VectorText',360),('TextCue',180),('VectorShape',180),('VectorSvg',240),('VectorArray',180),('VectorMerge',180),
-                   ('VectorSelect',180),('VectorTransform',180),('VectorStyle',180),('VectorRender',240),
+                   ('VectorSelect',180),('VectorTransform',180),('VectorStyle',180),('VectorRender',240),('Scan',360),
                    ('TileSampler',360),('VideoQuantizer',210),('ReactionDiffusion',360),('FlowField',360),('Relief',360),('Islands',360)]:
   panels=[docs/'panels'/f'{key}-{theme}.svg' for theme in ('light','dark')]
   for panel in panels:
@@ -252,7 +252,7 @@ def prepare(config, *, site, project_root):
   ('Pixelate','Processing',['VideoQuantizer','Relief']),
   ('GridRot','Live video',['VideoSend','VideoReceive','Splice']),
   ('Splice','Organization',['Plate']),
-  ('Plate','Vector',['VectorText','TextCue','VectorShape','VectorSvg','VectorArray','VectorMerge','VectorSelect','VectorTransform','VectorStyle','VectorRender','Ascend']),
+  ('Plate','Vector',['VectorText','TextCue','VectorShape','VectorSvg','VectorArray','VectorMerge','VectorSelect','VectorTransform','VectorStyle','VectorRender','Scan','Ascend']),
   ('Ascend','3D',['Mesh','MeshCV']),
   ('MeshCV','Shaders',['ShaderRite','ShaderRiteCV','ShaderRiteAudio'])
  ]:
@@ -345,6 +345,9 @@ def prepare(config, *, site, project_root):
    config['assets']['Plate-still-'+mode]=f'live/{panel}-dark.png'
    config['assets']['Plate-clip-'+mode]='live/Plate-'+mode+'.webm'
  streams['Plate']['states']=states
+ scan=json.loads((root/'VEC and DIST - Scan.vcv').read_bytes())
+ check_public_patch(scan)
+ streams['Scan']['patch']=scan
  def js(value):
   return json.dumps(value,ensure_ascii=False).replace('</','<\\/')
  data={

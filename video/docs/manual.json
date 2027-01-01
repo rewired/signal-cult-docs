@@ -25,6 +25,7 @@
     "FastBlur": 1,
     "Pixelate": 2,
     "LumaProbe": 1,
+    "Scan": 1,
     "Grade": 1,
     "Curves": 1,
     "ColorRamp": 1,

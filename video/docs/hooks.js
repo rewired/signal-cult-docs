@@ -286,6 +286,21 @@ float mainCV(int ch) {
    <h2>Try it in Rack</h2><p>Dock the module, press STORE on Scenes and choose a pad here. ${large?'Send a polyphonic gate cable to PADS and give channel 1 a trigger. It plays the first pad on this panel.':'Switch between this pad and pad 1. Drift would hear the same scene number for pads 1 and 9.'}</p>`
   return
  }
+ if(k==='Scan'){
+  const m=streams[k]
+  document.title='Scan · Signal Cult Video'
+  view.innerHTML=`<div class="eyebrow">${chapterHeading(keys.indexOf(k))}</div><h1>Scan</h1>
+   <p class="lead">Play a contour as a note. Change the shape to change the timbre while the keyboard controls the pitch.</p>
+   <template data-panel></template>
+   <h2>Try it in Rack</h2>
+   <button class="cta" onclick="download('Scan')">VEC and DIST · Scan ↓</button>
+   <p>Start at low volume. Choose a device in <a href="https://library.vcvrack.com/Core/AudioInterface2">Audio 2</a>. Press RUN on HEAR to open the listening mixer. RST restarts the phase and the project clock. Both scopes run even while muted.</p>
+   <p>Turn MIX left to hear Circle from <a href="#VectorShape">Shape</a>. Switch to Star and watch the XY trace gain corners. Turn MIX right to hear a horizontal slice of Distance map from <a href="#VectorRender">Vector Render</a>. Sweep Position. A circular path around a centered circle can produce almost constant voltage.</p>
+   <p>Set channel 1 of Pitch 1 to +1 V and watch 261.63 Hz double to 523.25 Hz. Replace the yellow cable with a keyboard pitch output to play notes. Use an envelope and VCA after Scan for articulation.</p>
+   <p>Shift+1 HEAR · Shift+6 Contour voice · Shift+7 XY scope · Shift+8 DIST scope · Shift+9 Listen</p>
+   ${libraryLinks(m.patch)}`
+  return
+ }
  if(streams[k].group==='Vector'){
   const [lead,exercise]={
    TextCue:['Left-docked expander for Text that loads .lrc lyrics, .srt subtitles or plain text lines and drives Text by project time or trigger pulses.','Dock Text Cue directly to the left of Text until both seam LEDs glow red and Text shows < CUE. Click Load .lrc / .srt to import a timed file (or switch to Trigger mode for manual stepping). Patch TRIG into a visual effect envelope or ACTV into a gate to sync visuals to each line.'],
@@ -434,7 +449,8 @@ float mainCV(int ch) {
  <p class="quicklinks"><a href="#theia">Using Spout with Theia ↗</a></p>`
 }
 function download(k){
- if(k==='DrumKit')SCManual.download('Drum Visuals-Audio.vcv',Uint8Array.from(atob(scope.archive),c=>c.charCodeAt(0)))
+ if(k==='Scan')SCManual.download('VEC and DIST - Scan.vcv',streams.Scan.patch)
+ else if(k==='DrumKit')SCManual.download('Drum Visuals-Audio.vcv',Uint8Array.from(atob(scope.archive),c=>c.charCodeAt(0)))
  else SCManual.download('Signal Cult - '+db[k].name+'.vcv',db[k].patch)
 }
 let current
