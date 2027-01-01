@@ -8,7 +8,7 @@
 <li>Connect a <a href="https://library.vcvrack.com/Fundamental/Scope">VCV Scope</a> to Pattern OUT in parallel. The reference stays in color. To see the voltages as a picture on the direct connection, right-click the first Monitor’s input and choose <b>Distributed</b> explicitly. Keep its extra delay at zero. Switch back to Auto to restore color.</li>
 </ol>
 <p>A connected IMAGE, MASK or CHANNEL output supplies two views of the same signal. Compatible video jacks can pass the native picture directly, including its original color or channel data. Ordinary Rack modules receive a repeating brightness scan. An intervening Rack processor breaks the native connection, even at unity gain. The receiver then builds a new picture from the processed voltages. There is no need to insert a converter at either end.</p>
-<p>The <b>Digital video cables</b> setting on <a href="#FormatMaster">Format Master</a> changes the markings only. DIST carries a signed distance field and VEC carries a vector scene. Render them to an image before using this technique.</p>
+<p>The <b>Video cable appearance</b> menu on <a href="#FormatMaster">Format Master</a> controls digital markings. Analog routes always use plain Rack cables. You can patch a voltage into DIST or VEC from either direction. Hover over the input to see which digital signal it needs. DIST carries a signed distance field and VEC carries a vector scene. Render them to an image before using this technique.</p>
 <h2>What Auto can tell from a cable</h2>
 <div class="twos">
 <div class="note"><h3>Direct video connection</h3><p>Auto reads the native picture. Changing the output encoding affects the voltage branch. Force the matching input mode to inspect that branch directly.</p></div>

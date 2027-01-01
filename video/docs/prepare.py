@@ -354,6 +354,8 @@ def prepare(config, *, site, project_root):
   'INTRO':uri(docs/'cables/intro.png',lossless=True),
   'ANALOG_SCOPE':uri(docs/'cables/analog-scope.png',lossless=True),
   'ANALOG_COMPARISON':uri(docs/'cables/analog-comparison.png',lossless=True),
+  'CABLE_MARKERS_DARK':uri(docs/'cables/markers-comparison-dark.png',lossless=True),
+  'CABLE_MARKERS_LIGHT':uri(docs/'cables/markers-comparison-light.png',lossless=True),
   'DIGITAL_CABLES_DARK':uri(docs/'cables/digital-comparison-dark.png',lossless=True),
   'DIGITAL_CABLES_LIGHT':uri(docs/'cables/digital-comparison-light.png',lossless=True),
   'INTERNAL':meta['version'], 'CV':uri(d/'cv.png',lossless=True),
