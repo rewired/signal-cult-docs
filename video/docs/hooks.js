@@ -674,7 +674,7 @@ ${bands.map((width,j)=>`<rect x="${9-(bands.reduce((a,b)=>a+b,0)+3*(bands.length
 }
 function digitalCables(){
 return `
-<p>Right-click the active <a class="accent" href="#FormatMaster">Format Master</a> and open <b>Video cable appearance</b>. Choose <b>Native Rack</b> for plain cables, <b>Signal markers</b> for rings at both ends, or <b>Digital spiral</b> for rings and diagonal stripes. New masters start with Signal markers. The patch saves your choice. Older patches with digital cables explicitly enabled open with Digital spiral.</p>
+<p>Right-click the active <a class="accent" href="#FormatMaster">Format Master</a> and open <b>Video cable appearance</b>. Choose <b>Native Rack</b> for plain cables, <b>Signal markers</b> for rings at both ends, or <b>Digital spiral</b> for rings and diagonal stripes. New masters start with Digital spiral. The patch saves your choice. Older patches with digital cables switched off open with Native Rack.</p>
 <p>Connect Pattern OUT to Split IN. Switch styles and change the cable color in Rack. The color and routing stay yours. In Digital spiral, each repeat shows 11 parts of the underlying cable and 5 parts of contrast. These examples use the Signal Cult palette. Socket rings use Rack palette slots 5–9 even when unplugged. Output rings are wider.</p>
 <p>Choose an analog mode on Split IN to remove the markings from this cable, then choose Auto to restore them. Tension and opacity follow Rack. Hover over a connected jack to see its cable at full opacity.</p>
 <div class="twos">${cableKinds.map(([,,name,description,marking],i)=>`<div class="note">
