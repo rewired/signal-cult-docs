@@ -103,6 +103,7 @@ MANUALS = {
     'audio/ampcone': 'AmpCone.html',
     'audio/strange-pact': 'Strange Pact.html',
     'audio/tape': 'Tape.html',
+    'audio/afterform': 'Afterform.html',
     'audio/tension': 'Tension.html',
     'audio/revenant': 'Revenant.html',
     'audio/nixie': 'Cold Cathode.html',

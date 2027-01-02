@@ -1,0 +1,368 @@
+{
+  "showCover": false,
+  "outsideMarkers": true,
+  "product": "audio",
+  "brandSubtitle": "Signal Cult Audio",
+  "crossLinks": {
+    "rotor": {
+      "site": "../rotor/#rotor",
+      "offline": "rotor.html#rotor",
+      "versioned": "SignalCultAudio-{version}-rotor-Manual.html#rotor"
+    },
+    "hotcathode": {
+      "site": "../hot-cathode/#hot-cathode",
+      "offline": "Hot Cathode.html#hot-cathode",
+      "versioned": "SignalCultAudio-{version}-HotCathode-Manual.html#hot-cathode"
+    },
+    "nixie": {
+      "site": "../nixie/#nixie",
+      "offline": "Cold Cathode.html#nixie",
+      "versioned": "SignalCultAudio-{version}-ColdCathode-Manual.html#nixie"
+    },
+    "revenant": {
+      "site": "../revenant/#revenant",
+      "offline": "Revenant.html#revenant",
+      "versioned": "SignalCultAudio-{version}-Revenant-Manual.html#revenant"
+    },
+    "tape": {
+      "site": "../tape/#tape",
+      "offline": "Tape.html#tape",
+      "versioned": "SignalCultAudio-{version}-Tape-Manual.html#tape"
+    },
+    "filtercult": {
+      "site": "../filtercult/#tour",
+      "offline": "FilterRite.html#tour",
+      "versioned": "SignalCultAudio-{version}-FilterRite-Manual.html#tour"
+    },
+    "home": {
+      "site": "../",
+      "offline": "https://docs.signal-cult.works/audio/",
+      "versioned": "https://docs.signal-cult.works/audio/"
+    },
+    "drift": {
+      "site": "../drift/#all",
+      "offline": "Drift.html#all",
+      "versioned": "SignalCultAudio-{version}-Drift-Manual.html#all"
+    },
+    "score": {
+      "site": "../score/#score",
+      "offline": "Score.html#score",
+      "versioned": "SignalCultAudio-{version}-Score-Manual.html#score"
+    },
+    "overchoir": {
+      "site": "../overchoir/#overchoir",
+      "offline": "Overchoir.html#overchoir",
+      "versioned": "SignalCultAudio-{version}-Overchoir-Manual.html#overchoir"
+    },
+    "ampcone": {
+      "site": "../ampcone/#amp",
+      "offline": "AmpCone.html#amp",
+      "versioned": "SignalCultAudio-{version}-AmpCone-Manual.html#amp"
+    },
+    "strange-pact": {
+      "site": "../strange-pact/#strange-pact",
+      "offline": "Strange Pact.html#strange-pact",
+      "versioned": "SignalCultAudio-{version}-StrangePact-Manual.html#strange-pact"
+    },
+    "particles": {
+      "site": "../particles/#imprint",
+      "offline": "Particles.html#imprint",
+      "versioned": "SignalCultAudio-{version}-Particles-Manual.html#imprint"
+    },
+    "analog": {
+      "site": "../analog/#morph",
+      "offline": "Analog Suite.html#morph",
+      "versioned": "SignalCultAudio-{version}-AnalogSuite-Manual.html#morph"
+    },
+    "drums": {
+      "site": "../drums/#kick",
+      "offline": "Drums.html#kick",
+      "versioned": "SignalCultAudio-{version}-Drums-Manual.html#kick"
+    }
+  },
+  "headerLinks": [
+    {
+      "label": "All audio modules ↗",
+      "href": "@@LINK:home@@"
+    },
+    {
+      "label": "Drift",
+      "href": "@@LINK:drift@@"
+    },
+    {
+      "label": "Filter Rite",
+      "href": "@@LINK:filtercult@@"
+    },
+    {
+      "label": "Signal Cult",
+      "href": "https://docs.signal-cult.works/"
+    }
+  ],
+  "notices": [
+    "NOTICES.md",
+    "LICENSE",
+    "Oxanium-OFL.txt",
+    "Signal-Cult.txt",
+    "licenses/GCC-Runtime-Exception.txt",
+    "licenses/hash-prospector.txt",
+    "licenses/OxoSynth2.txt"
+  ],
+  "projectRoot": "../..",
+  "productLabel": "Afterform",
+  "brandTitle": "afterform",
+  "title": "Afterform · Signal Cult Audio",
+  "titleSuffix": "Afterform · Signal Cult Audio",
+  "assets": {
+    "Afterform-dark": "media/Afterform-dark.webp",
+    "Afterform-light": "media/Afterform-light.webp"
+  },
+  "pages": [
+    {
+      "id": "afterform",
+      "name": "Afterform",
+      "group": "Sound sources",
+      "title": "Afterform — Play a moving wave",
+      "image": "Afterform",
+      "w": 630,
+      "h": 380,
+      "pinMode": "rect",
+      "points": [
+        [
+          12,
+          50,
+          64,
+          32,
+          "1V/OCT",
+          "Play up to 16 notes from a pitch cable. Each channel has its own phase and band limit. The captured shapes, history and timbre controls are shared. With no cable the reference is C4 at neutral PITCH and FM."
+        ],
+        [
+          12,
+          82,
+          64,
+          128,
+          "IN A, SYNC A, IN B, SYNC B",
+          "Feed audio around ±5 V into A or B. By default a rising zero crossing starts the next window. Plug a pulse into the matching SYNC to set the boundaries instead. Use the same clock for both inputs to align them. SYNC, FRZ, CAP and RST switch high at 1 V and rearm at 0.1 V."
+        ],
+        [
+          12,
+          210,
+          64,
+          64,
+          "FRZ and CAP",
+          "Hold FRZ high to stop writing and pause ghost motion. The pitch stays playable. A rising CAP arms the next complete window on both recorders. Release the freeze before capturing."
+        ],
+        [
+          12,
+          274,
+          64,
+          64,
+          "EXCITE and RST",
+          "A trigger or a sudden change in audio at EXCITE kicks the wave. IMPACT sets the strength. A rising RST restarts the playback and sub phases on every channel, leaving the captures in place."
+        ],
+        [
+          82,
+          50,
+          120,
+          64,
+          "CYC A and CYC B",
+          "Choose 1–16 periods per capture independently. More periods pack more cycles into one playback wave. Try two periods of B against one of A. A window needs at least four samples and can hold up to 131072."
+        ],
+        [
+          82,
+          114,
+          120,
+          64,
+          "BLEND and DRIVE",
+          "BLEND moves from A to B. With just one recorded input, that input supplies the wave. DRIVE increases the selected saturation as the wave is written. Set it to 0% to bypass shaping."
+        ],
+        [
+          82,
+          178,
+          120,
+          64,
+          "MEMORY and RETURN",
+          "Raise MEMORY to keep the wave moving longer and retain more of each previous capture in Accumulate. It also slows Tape. Raise RETURN to pull the wave back towards the current source more strongly."
+        ],
+        [
+          82,
+          242,
+          120,
+          64,
+          "GHOST and AGE",
+          "GHOST mixes up to three past shapes into OUT. AGE sets the first distance from 50 ms to 3 s. The next copies reach twice and three times as far back. They follow the note you play now. History fills while running, even at 0% mix, and starts fresh on reload."
+        ],
+        [
+          82,
+          307,
+          120,
+          38,
+          "RECORDING",
+          "Live replaces each completed window. Capture waits for CAP or the capture button. Accumulate blends new and old windows according to MEMORY. A manual capture replaces the previous window."
+        ],
+        [
+          208,
+          50,
+          120,
+          64,
+          "TENSION and DIFFUSE",
+          "TENSION couples neighbouring points, so a change can travel around the wave. DIFFUSE smooths sharp corners. Both range from 0 to 100%."
+        ],
+        [
+          208,
+          114,
+          120,
+          64,
+          "IMPACT and PITCH",
+          "IMPACT sets the force of EXCITE and STRIKE from 0 to 100%. At zero, existing motion can still decay. PITCH transposes all voices by up to 24 semitones in either direction."
+        ],
+        [
+          208,
+          178,
+          120,
+          64,
+          "FM and PHASE",
+          "FM adds a pitch offset of −12 to +12 semitones. Patch an oscillator into its CV input for exponential FM. PHASE shifts the main and capture read positions by 0–360 degrees. SUB and EOC retain the original timing."
+        ],
+        [
+          208,
+          242,
+          120,
+          64,
+          "DECAY and DRIFT",
+          "DECAY sets the half-life of older ghosts from 0 to 6 s. At zero only the first remains. Equal positive AGE and DECAY give weights of 4, 2 and 1. DRIFT shifts the past shapes against one another in phase from 0 to 100%."
+        ],
+        [
+          208,
+          307,
+          120,
+          38,
+          "DRIVE MODEL",
+          "Original uses soft saturation. Tape adds magnetic memory. Iron models transformer flux and loss. WDF clips with diodes. WDF + ADAA reduces aliasing at those diodes. Hybrid runs Tape, Iron and WDF + ADAA in series. Allow 16 ms for a model change with writing active."
+        ],
+        [
+          334,
+          49,
+          216,
+          120,
+          "Capture displays",
+          "A and B show captured waves and lengths in samples. AUTO follows the input. SYNC follows the external clock. WAIT needs more edges and ARMED awaits a complete capture. TOO LONG means the buffer filled. Lower the cycle count or raise the clock rate. STORED means the input has been unplugged. NO INPUT means no wave is available."
+        ],
+        [
+          334,
+          169,
+          216,
+          122,
+          "OUT display",
+          "The bright trace shows the combined wave before pitch-dependent filtering. Grey shows the historical wave when GHOST is active, or a slowly following trace when dry. FROZEN indicates that writing is paused."
+        ],
+        [
+          334,
+          299,
+          216,
+          45,
+          "FREEZE, CAPTURE and STRIKE",
+          "FREEZE latches the hold state. Both the button and FRZ must be off to resume. Tap CAPTURE to arm both sources. STRIKE adds a single impulse while writing is active."
+        ],
+        [
+          556,
+          50,
+          62,
+          64,
+          "EOC and ENV",
+          "EOC emits a 10 V pulse on each channel at the end of each cycle, up to 1 ms or 45% of a cycle. ENV sends a shared 0–10 V decaying envelope from excitation."
+        ],
+        [
+          556,
+          178,
+          62,
+          64,
+          "A and B outputs",
+          "Monitor each recorded wave separately at the played pitch. These polyphonic audio outputs bypass the moving string and the ghosts."
+        ],
+        [
+          556,
+          274,
+          62,
+          64,
+          "SUB and OUT",
+          "SUB is a ±5 V sine one octave down. OUT carries the moving wave including the ghost mix. OUT, A and B use a 5 V scale per unit of wave height and limit harmonics separately for each note."
+        ]
+      ],
+      "markerEdges": [
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "left",
+        "top",
+        "top",
+        "top",
+        "bottom",
+        "bottom",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right"
+      ],
+      "lead": "Record two oscillators and shape the wave they pull into motion. Drag a knob centre vertically to set its base value. Drag the outer ring to set signed Influence from −100% to +100%. Each CV input accepts ±10 V. At full positive Influence, +5 V adds half the range. Negative Influence reverses the movement. The arc shows the span and the dot follows the effective value.",
+      "tryIt": "Patch a sine into IN A and a saw into IN B. Send the same square pulse to both sync jacks. Listen to OUT at a low level. Set AGE to one second and GHOST to 60%. Move BLEND from the sine to the saw, then play a new note. Listen for the previous shape returning at the new pitch. Turn GHOST down to compare.",
+      "keywords": "sync oscillator wavetable polyphony ghosts capture memory phase modulation pitch freeze strike diodes tape iron"
+    }
+  ],
+  "siblingLinks": [
+    {
+      "label": "rotor",
+      "href": "@@LINK:rotor@@"
+    },
+    {
+      "label": "Hot Cathode",
+      "href": "@@LINK:hotcathode@@"
+    },
+    {
+      "label": "Cold Cathode",
+      "href": "@@LINK:nixie@@"
+    },
+    {
+      "label": "Revenant",
+      "href": "@@LINK:revenant@@"
+    },
+    {
+      "label": "Tape",
+      "href": "@@LINK:tape@@"
+    },
+    {
+      "label": "Score",
+      "href": "@@LINK:score@@"
+    },
+    {
+      "label": "Overchoir",
+      "href": "@@LINK:overchoir@@"
+    },
+    {
+      "label": "AMP + CONE",
+      "href": "@@LINK:ampcone@@"
+    },
+    {
+      "label": "Strange Pact",
+      "href": "@@LINK:strange-pact@@"
+    },
+    {
+      "label": "Particles",
+      "href": "@@LINK:particles@@"
+    },
+    {
+      "label": "Analog Suite",
+      "href": "@@LINK:analog@@"
+    },
+    {
+      "label": "Drums",
+      "href": "@@LINK:drums@@"
+    }
+  ]
+}
