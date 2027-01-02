@@ -9,6 +9,11 @@
   "title": "Score · Signal Cult Audio",
   "titleSuffix": "Score · Signal Cult Audio",
   "crossLinks": {
+    "afterform": {
+      "site": "../afterform/#afterform",
+      "offline": "Afterform.html#afterform",
+      "versioned": "SignalCultAudio-{version}-Afterform-Manual.html#afterform"
+    },
     "rotor": {
       "site": "../rotor/#rotor",
       "offline": "rotor.html#rotor",
@@ -104,6 +109,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Afterform",
+      "href": "@@LINK:afterform@@"
+    },
     {
       "label": "rotor",
       "href": "@@LINK:rotor@@"

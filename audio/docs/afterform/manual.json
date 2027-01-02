@@ -4,6 +4,11 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
+    "tension": {
+      "site": "../tension/#tension",
+      "offline": "Tension.html#tension",
+      "versioned": "SignalCultAudio-{version}-Tension-Manual.html#tension"
+    },
     "rotor": {
       "site": "../rotor/#rotor",
       "offline": "rotor.html#rotor",
@@ -316,6 +321,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Tension",
+      "href": "@@LINK:tension@@"
+    },
     {
       "label": "rotor",
       "href": "@@LINK:rotor@@"

@@ -4,6 +4,11 @@
   "product": "audio",
   "brandSubtitle": "Signal Cult Audio",
   "crossLinks": {
+    "afterform": {
+      "site": "../afterform/#afterform",
+      "offline": "Afterform.html#afterform",
+      "versioned": "SignalCultAudio-{version}-Afterform-Manual.html#afterform"
+    },
     "revenant": {
       "site": "../revenant/#revenant",
       "offline": "Revenant.html#revenant",
@@ -533,6 +538,10 @@
     }
   ],
   "siblingLinks": [
+    {
+      "label": "Afterform",
+      "href": "@@LINK:afterform@@"
+    },
     {
       "label": "Hot Cathode",
       "href": "@@LINK:hotcathode@@"
